@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinGuardRiskAssessment",
+  "description": "Explainable 0-100 fraud risk assessment produced by FinGuard AI (matches Pydantic v2 FinGuardRiskAssessment and Gemini Interactions API response_format).",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "Exact dispute case identifier (e.g., CASE-001)."
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Explainable fraud risk score from 0 to 100 (LOW: 0-30, MEDIUM: 31-69, HIGH: 70-100)."
+    },
+    "band": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "description": "Risk band strictly aligned with score: LOW (0-30), MEDIUM (31-69), HIGH (70-100)."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Calibrated model confidence in the assessment from 0.0 to 1.0."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise 2-3 sentence executive risk summary citing exact TXN-* IDs, INR amounts, IST timestamps, and RULE-* IDs."
+    },
+    "signals": {
+      "type": "array",
+      "description": "List of policy rule signals triggered by the case, account history, or evidence.",
+      "items": {
+        "type": "object",
+        "title": "RiskSignal",
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "description": "Exact policy rule ID from policy_rules.md (e.g., RULE-EVID-01, RULE-FP-01)."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short human-readable title of the triggered rule or signal."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Grounded explanation citing exact TXN-* IDs, INR amounts, timestamps, devices, or evidence values."
+          },
+          "score_impact": {
+            "type": "integer",
+            "description": "Signed integer risk score impact (positive for fraud risk, negative e.g. -35 for false-positive clearance)."
+          }
+        },
+        "required": [
+          "rule_id",
+          "title",
+          "detail",
+          "score_impact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_findings": {
+      "type": "array",
+      "description": "Forensic findings for each attached PNG/PDF evidence file (empty array if no files are attached).",
+      "items": {
+        "type": "object",
+        "title": "EvidenceFinding",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Exact filename of the inspected evidence artifact."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "MISMATCH",
+              "TAMPERED",
+              "PHISHING_INDICATOR"
+            ],
+            "description": "Verification status of the evidence file against the core banking ledger and policy rules."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Specific visual/textual forensic observation from the file compared against the ledger."
+          },
+          "ledger_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exact value recorded in the core banking ledger (or null if not applicable)."
+          },
+          "evidence_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exact value observed inside the evidence file (or null if not applicable)."
+          }
+        },
+        "required": [
+          "file",
+          "status",
+          "detail",
+          "ledger_value",
+          "evidence_value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reasoning_trace": {
+      "type": "array",
+      "description": "Ordered step-by-step analyst reasoning trace explaining how the score and recommendation were derived.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_action": {
+      "type": "string",
+      "enum": [
+        "freeze_card",
+        "initiate_chargeback",
+        "auto_resolve",
+        "escalate_to_analyst",
+        "generate_case_brief"
+      ],
+      "description": "Primary policy-aligned triage action recommended for this case."
+    }
+  },
+  "required": [
+    "case_id",
+    "score",
+    "band",
+    "confidence",
+    "summary",
+    "signals",
+    "evidence_findings",
+    "reasoning_trace",
+    "recommended_action"
+  ],
+  "additionalProperties": false
+}

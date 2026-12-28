@@ -49,11 +49,15 @@ To be created during implementation:
 finguard-ai-google-sprint/
 ├── .gitignore                 # Phase 1: excludes .env, __pycache__/, .venv/, .DS_Store, uploads/
 ├── .gcloudignore              # Phase 1: excludes .env, .venv/, .git/, screenshots/, checklists/, demo/
-├── Dockerfile                 # Phase 1: python:3.13-slim, non-root user, uvicorn on 0.0.0.0:$PORT
+├── Dockerfile                 # Phase 1: python:3.13-slim, non-root user, uvicorn app.main:app on 0.0.0.0:$PORT
 ├── requirements.txt           # Phase 1: fastapi, uvicorn[standard], pydantic>=2, google-genai>=3.8.0, python-multipart, httpx
-├── schemas.py                 # Phase 1–2: Pydantic v2 models incl. PreTriageResult, FinGuardRiskAssessment, Q&A, approval
-├── data_store.py              # Phase 1: loads data/ (strips ground-truth fields for prompts), resolves evidence/ paths
-├── main.py                    # Phase 1–2: FastAPI routes + serves static/index.html
+├── app/
+│   ├── __init__.py            # Phase 1: Python package marker
+│   ├── schemas.py             # Phase 1–2: Pydantic v2 models incl. PreTriageResult, FinGuardRiskAssessment, Q&A, approval
+│   ├── data_store.py          # Phase 1: loads data/ (strips ground-truth fields for prompts), resolves evidence/ paths
+│   ├── main.py                # Phase 1–2: FastAPI routes + serves app/static/index.html
+│   ├── gemini_service.py      # Phase 2: hydrogen -> helium -> neon (+ helium fallback), HITL tools, Q&A
+│   └── static/index.html      # Phase 4: single-file analyst dashboard UI
 ├── prompts/                   # Phase 1:
 │   ├── system_triage_agent.md
 │   ├── pretriage_prompt.md
@@ -62,9 +66,7 @@ finguard-ai-google-sprint/
 │   ├── case_qa_prompt.md
 │   ├── risk_scoring_schema.json
 │   └── function_declarations.json   # 5 flat {"type":"function",...} tool schemas
-├── gemini_service.py          # Phase 2: hydrogen -> helium -> neon (+ helium fallback), HITL tools, Q&A
 ├── smoke_test.py              # Phase 2: in-process endpoint checks + --live-gemini check
-├── static/index.html          # Phase 4: single-file analyst dashboard UI
 ├── screenshots/               # Phase 5: CASE-001, CASE-007, CASE-009 live screenshots
 └── README.md                  # Phase 5: live Cloud Run URL, Mermaid architecture, routing, run/deploy, screenshots
 ```
@@ -87,9 +89,11 @@ finguard-ai-google-sprint/
 - `prompts/case_qa_prompt.md`
 - `prompts/risk_scoring_schema.json`
 - `prompts/function_declarations.json`
-- `schemas.py`
-- `data_store.py`
-- `main.py`
+- `app/__init__.py`
+- `app/schemas.py`
+- `app/data_store.py`
+- `app/main.py`
+- `app/static/index.html`
 
 **Steps:**
 1. Verify workspace & git identity (already initialized as a git repo in `finguard-ai-google-sprint`):
@@ -114,8 +118,8 @@ finguard-ai-google-sprint/
    - Base image: `python:3.13-slim`.
    - Install `requirements.txt` with `--no-cache-dir`.
    - Create and switch to a non-root user (`appuser`).
-   - Copy app code, `data/`, `evidence/`, `prompts/`, `static/` (ensure `static/` exists, even if placeholder until Phase 4).
-   - Bind to `0.0.0.0` and `${PORT:-8080}`: `CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}"]`.
+   - Copy `app/` (including `app/static/`), `data/`, `evidence/`, and `prompts/` cleanly.
+   - Bind to `0.0.0.0` and `${PORT:-8080}`: `CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]`.
 6. Write all 7 files in `prompts/`:
    - `system_triage_agent.md`: analyst-grade, cites exact `RULE-*` policy IDs and `TXN-*` IDs, never fabricates amounts or transaction details.
    - `pretriage_prompt.md`: for `gemini-4-hydrogen`; classify channel, likely fraud pattern, priority (`LOW`/`MEDIUM`/`HIGH`), `needs_deep_evidence` bool, confidence (0–1), and one-line summary.
@@ -124,13 +128,13 @@ finguard-ai-google-sprint/
    - `case_qa_prompt.md`: grounded answers citing exact INR amounts, `TXN-*` IDs, evidence findings, and `RULE-*` IDs.
    - `risk_scoring_schema.json`: JSON schema matching `FinGuardRiskAssessment` (`LOW` 0–30, `MEDIUM` 31–69, `HIGH` 70–100).
    - `function_declarations.json`: flat `{"type": "function", "name": ..., "description": ..., "parameters": {...}}` dicts for the 5 tools (`freeze_card`, `initiate_chargeback`, `auto_resolve`, `escalate_to_analyst`, `generate_case_brief`). Raw Python callables are not used on the Interactions API.
-7. Write `schemas.py` with Pydantic v2 models: `PreTriageResult`, `RiskSignal`, `EvidenceFinding` (`MATCH`/`MISMATCH`/`TAMPERED`/`PHISHING_INDICATOR`), `FinGuardRiskAssessment`, `ProposedAction`, `AuditEntry`, `ApprovalRequest`, `QARequest`, `QAResponse`, `TriageResponse`.
-8. Write `data_store.py`:
+7. Write `app/schemas.py` with Pydantic v2 models: `PreTriageResult`, `RiskSignal`, `EvidenceFinding` (`MATCH`/`MISMATCH`/`TAMPERED`/`PHISHING_INDICATOR`), `FinGuardRiskAssessment`, `ProposedAction`, `AuditEntry`, `ApprovalRequest`, `QARequest`, `QAResponse`, `TriageResponse`.
+8. Write `app/data_store.py`:
    - Loads `data/transactions.json` (handle wrapper object `{"notice", "count", "transactions"}`), `data/dispute_cases.json` (`{"notice", "count", "cases"}`), and `data/policy_rules.md`.
    - Provides `get_prompt_safe_case(case_id)` that **strips** `ground_truth_label`, `expected_risk_band`, `expected_score_range`, `expected_action`, `fraud_pattern`, and `demo_role` before passing to Gemini.
    - Resolves safe paths inside `evidence/` (guard against path traversal) and handles in-memory custom uploaded cases/files (`uploads/` or base64/temp dir).
    - Returns last 10 account transactions for context.
-9. Write FastAPI skeleton in `main.py`:
+9. Write FastAPI skeleton in `app/main.py`:
    - `GET /` (placeholder JSON/HTML until Phase 4)
    - `GET /health` → reports `status`, `mock_mode`, `has_gemini_api_key`, `model_routing`, `cases_loaded`, `evidence_files_loaded`
    - `GET /api/cases` (supports optional filters)
@@ -142,7 +146,7 @@ finguard-ai-google-sprint/
 **Verification commands:**
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-uvicorn main:app --reload --port 8080
+uvicorn app.main:app --reload --port 8080
 # In a second terminal:
 curl -s localhost:8080/health | python3 -m json.tool
 curl -s localhost:8080/api/cases | head -c 400
@@ -160,13 +164,13 @@ git status -s   # confirm .env is NOT listed as untracked/staged
 
 ---
 
-## Phase 2: `gemini_service.py` — Gemini 4 multi-model routing, 5 HITL tools, audit log, `smoke_test.py`
+## Phase 2: `app/gemini_service.py` — Gemini 4 multi-model routing, 5 HITL tools, audit log, `smoke_test.py`
 
 **Goal:** Live multi-model triage (`gemini-4-hydrogen` → `gemini-helium` → `gemini-4-neon` with fallback), multimodal PNG/PDF verification, structured 0–100 JSON scoring, 5 function-calling tools with policy-driven human-in-the-loop approval, IST audit logging, and grounded Q&A.
 
 **Files to create/update:**
-- `gemini_service.py`
-- `main.py` (wire triage, approval, and Q&A endpoints)
+- `app/gemini_service.py`
+- `app/main.py` (wire triage, approval, and Q&A endpoints)
 - `smoke_test.py`
 
 **Steps:**
@@ -320,8 +324,8 @@ Confirm: app binds `0.0.0.0:$PORT`, `.gcloudignore` excluded `.env`, and runtime
 **Goal:** A crisp, fintech-grade single-file dashboard (`static/index.html`) deployed to the live Cloud Run URL and verified end-to-end on `CASE-001`, `CASE-007`, and `CASE-009`.
 
 **Files to create/update:**
-- `static/index.html`
-- `main.py` (serve `static/index.html` at `GET /` if not already mounted)
+- `app/static/index.html`
+- `app/main.py` (serve `app/static/index.html` at `GET /` if not already mounted)
 
 **Steps:**
 1. Build `static/index.html` with a responsive three-column fintech layout:

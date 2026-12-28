@@ -1,0 +1,322 @@
+[
+  {
+    "type": "function",
+    "name": "freeze_card",
+    "description": "Freeze the customer's payment card or block outbound UPI/NEFT transfers to halt active fraud (velocity burst, impossible travel, new-device off-hours/foreign-IP account takeover, or card-testing probe). ALWAYS requires human analyst approval before execution.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Exact dispute case ID (e.g., CASE-002)."
+        },
+        "account_id": {
+          "type": "string",
+          "description": "Exact customer account ID to protect (e.g., ACC-1002)."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "CARD_POS",
+            "CARD_ECOM",
+            "UPI",
+            "NEFT"
+          ],
+          "description": "Primary compromised payment channel."
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "temporary_card_freeze",
+            "permanent_card_block",
+            "outbound_upi_block",
+            "outbound_neft_block",
+            "full_account_debit_freeze"
+          ],
+          "description": "Containment action scope appropriate to the channel and severity."
+        },
+        "txn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact TXN-* IDs triggering the freeze recommendation."
+        },
+        "cited_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact RULE-* policy IDs justifying this containment action."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Concise grounded rationale citing INR amounts, IST timestamps, and observed anomalies."
+        }
+      },
+      "required": [
+        "case_id",
+        "account_id",
+        "channel",
+        "scope",
+        "txn_ids",
+        "cited_rules",
+        "reason"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "initiate_chargeback",
+    "description": "Initiate a card network chargeback or NPCI UPI UDIR reversal for verified UPI collect-request phishing (RULE-UPI-01) or duplicate billing error (RULE-DUP-01). ALWAYS requires human analyst approval before execution.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Exact dispute case ID (e.g., CASE-009)."
+        },
+        "txn_id": {
+          "type": "string",
+          "description": "Exact primary disputed TXN-* ID from the core ledger."
+        },
+        "dispute_rail": {
+          "type": "string",
+          "enum": [
+            "CARD_CHARGEBACK",
+            "NPCI_UPI_UDIR"
+          ],
+          "description": "Dispute settlement rail: NPCI_UPI_UDIR for UPI disputes or CARD_CHARGEBACK for card disputes."
+        },
+        "amount_inr": {
+          "type": "number",
+          "description": "Exact disputed ledger amount in INR (never an inflated tampered claim)."
+        },
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "UPI_COLLECT_SOCIAL_ENGINEERING",
+            "DUPLICATE_BILLING",
+            "UNAUTHORIZED_TRANSACTION",
+            "MERCHANT_BILLING_ERROR"
+          ],
+          "description": "Standardized dispute reason code."
+        },
+        "cited_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact RULE-* policy IDs justifying the chargeback or UDIR reversal."
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Grounded justification citing exact TXN-* ID, INR amount, IST timestamp, and evidence findings."
+        }
+      },
+      "required": [
+        "case_id",
+        "txn_id",
+        "dispute_rail",
+        "amount_inr",
+        "reason_code",
+        "cited_rules",
+        "rationale"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "auto_resolve",
+    "description": "Clear a verified low-risk false positive (such as corroborated travel or recurring SME vendor settlement under RULE-FP-01, or trusted legitimate spend) and notify the customer. Auto-executes ONLY when risk band is LOW and score <= 25; otherwise requires analyst approval.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Exact dispute case ID (e.g., CASE-007)."
+        },
+        "txn_id": {
+          "type": "string",
+          "description": "Exact cleared TXN-* ID from the core ledger."
+        },
+        "resolution_code": {
+          "type": "string",
+          "enum": [
+            "CORROBORATED_TRAVEL",
+            "RECURRING_SME_VENDOR",
+            "TRUSTED_LEGITIMATE_SPEND"
+          ],
+          "description": "False-positive clearance category."
+        },
+        "cited_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact RULE-* policy IDs supporting clearance (e.g., RULE-FP-01)."
+        },
+        "customer_notification_summary": {
+          "type": "string",
+          "description": "Short, polite notification message confirming the transaction was verified and cleared."
+        },
+        "rationale": {
+          "type": "string",
+          "description": "Grounded explanation citing corroborating TXN-* IDs, matched receipts/statements, and trusted device history."
+        }
+      },
+      "required": [
+        "case_id",
+        "txn_id",
+        "resolution_code",
+        "cited_rules",
+        "customer_notification_summary",
+        "rationale"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "escalate_to_analyst",
+    "description": "Escalate tampered-evidence disputes (RULE-EVID-01), merchant/MCC mismatch or suspected transaction laundering (RULE-EVID-02), friendly fraud on trusted devices (RULE-FF-01), or conflicting high-risk investigations to a senior fraud investigator. Requires analyst confirmation.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Exact dispute case ID (e.g., CASE-001)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "description": "Investigation priority level."
+        },
+        "queue": {
+          "type": "string",
+          "enum": [
+            "DOCUMENT_FORENSICS",
+            "TRANSACTION_LAUNDERING",
+            "FRIENDLY_FRAUD_REVIEW",
+            "SME_ATO_INVESTIGATION",
+            "SENIOR_FRAUD_DESK"
+          ],
+          "description": "Specialist investigation queue."
+        },
+        "provisional_credit_decision": {
+          "type": "string",
+          "enum": [
+            "DENY",
+            "HOLD",
+            "REVIEW"
+          ],
+          "description": "Provisional credit recommendation (DENY for tampered receipts, HOLD for friendly fraud/MCC mismatch)."
+        },
+        "txn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact TXN-* IDs involved in the escalated dispute."
+        },
+        "cited_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact RULE-* policy IDs justifying escalation."
+        },
+        "escalation_notes": {
+          "type": "string",
+          "description": "Concise analyst handoff notes citing exact ledger vs evidence discrepancies, INR amounts, and IST timestamps."
+        }
+      },
+      "required": [
+        "case_id",
+        "priority",
+        "queue",
+        "provisional_credit_decision",
+        "txn_ids",
+        "cited_rules",
+        "escalation_notes"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "generate_case_brief",
+    "description": "Generate an auditor-ready investigation and compliance brief for MEDIUM, HIGH, or escalated cases referencing exact TXN-* IDs, IST timestamps, INR amounts, evidence findings, and RULE-* policy IDs.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "Exact dispute case ID."
+        },
+        "risk_band": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "description": "Assessed risk band."
+        },
+        "risk_score": {
+          "type": "integer",
+          "description": "Assessed 0-100 risk score."
+        },
+        "txn_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact TXN-* IDs referenced in the brief."
+        },
+        "timestamps_ist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact IST timestamps (+05:30) of key transactions."
+        },
+        "cited_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact RULE-* policy IDs applied."
+        },
+        "evidence_summary": {
+          "type": "string",
+          "description": "Summary of multimodal evidence verification results (or explicit note that no evidence files were attached)."
+        },
+        "executive_brief": {
+          "type": "string",
+          "description": "Auditor-ready narrative covering customer claim, ledger verification, behavioral history, evidence findings, and HITL action rationale."
+        },
+        "recommended_next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ordered list of analyst follow-up and compliance actions."
+        }
+      },
+      "required": [
+        "case_id",
+        "risk_band",
+        "risk_score",
+        "txn_ids",
+        "timestamps_ist",
+        "cited_rules",
+        "evidence_summary",
+        "executive_brief",
+        "recommended_next_steps"
+      ]
+    }
+  }
+]
