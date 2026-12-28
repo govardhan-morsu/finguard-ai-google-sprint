@@ -431,3 +431,332 @@ If a phase slips, trigger its fallback and protect the **1:00 PM IST** first liv
 
 ---
 **HUMAN REVIEW GATE:** Govardhan reviews and edits this file, then runs `/implement_plan ./plan.md` in a fresh Antigravity conversation.
+
+---
+
+# FinGuard AI v2.0 Extension — Phases 6–10: 3-Tier Persistence, Multi-User Privacy Gate, Data & Evidence Studio, and `/taste-design` Overhaul
+
+> **Backup & Continuity Guarantee:** Before landing any v2.0 code changes, preserve the completed v1.0 hackathon submission (`0c43d32`) via immutable Git tag `v1.0.0` and branch `release/v1.0.0`, and leave the existing v1.0 production Cloud Run service **`finguard-ai`** (`https://finguard-ai-gxvdltse5a-el.a.run.app`) 100% untouched. All v2.0 infrastructure deploys to a separate Cloud Run service **`finguard-ai-v2`** in GCP project **`gdp-event-zrbwsy`** (`asia-south1`, active `gcloud` account **`morsu.gr000@gmail.com`**).
+
+## v2.0 3-Tier System Architecture
+
+```mermaid
+flowchart LR
+    subgraph Tier1["Tier 1 · Presentation (React 19 + Geist UI)"]
+        UI1["Auth & Privacy Consent Gate<br/>(Sign-Up / Sign-In / 1-Click Demo)"]
+        UI2["Triage Investigation Desk<br/>(Queue · Evidence · Risk · HITL · Q&A)"]
+        UI3["Data & Evidence Studio<br/>(Prep Blueprint · CSV/JSON & Live Txns · Vault)"]
+    end
+
+    subgraph Tier2["Tier 2 · Application (Cloud Run: finguard-ai-v2)"]
+        API["FastAPI Stateless Service<br/>PyJWT Auth · Anti-Leakage · Scope Isolation"]
+        GEM["Gemini 4 Interactions Service<br/>google-genai >= 3.8.0"]
+    end
+
+    subgraph Tier3["Tier 3 · Persistent Data (gdp-event-zrbwsy · asia-south1)"]
+        FS[("Cloud Firestore (Native)<br/>(default) in asia-south1<br/>baseline_* + users/{uid}/*")]
+        GCS[("Cloud Storage Bucket<br/>gs://finguard-ai-v2-evidence-zrbwsy<br/>Private PNG / JPG / PDF blobs")]
+        SM["Secret Manager<br/>gemini-api-key:latest · finguard-jwt-secret:latest"]
+    end
+
+    subgraph Models["Gemini 4 Multi-Model Routing"]
+        M1["gemini-4-hydrogen (low)<br/>Stage 1 Pre-Triage"]
+        M2["gemini-helium (medium)<br/>Stage 2 Multimodal + JSON Score + Q&A"]
+        M3["gemini-4-neon (high)<br/>Stage 3 Escalated HITL Orchestrator"]
+    end
+
+    UI1 & UI2 & UI3 -->|HTTPS + Bearer JWT| API
+    API <-->|Structured Docs| FS
+    API <-->|Evidence Byte Streams| GCS
+    SM -.->|Injected Env Secrets| API
+    API --> GEM
+    GEM --> M1 --> M2 --> M3
+```
+
+## Extended v2.0 Target File Additions
+
+```text
+finguard-ai-google-sprint/
+├── DESIGN.md                  # Phase 6: /taste-design semantic design system ("Swiss Private Banking Desk")
+├── requirements.txt           # Phase 7: adds google-cloud-firestore>=2.19.0, google-cloud-storage>=2.18.0, PyJWT>=2.9.0
+├── app/
+│   ├── privacy_policy.py      # Phase 7: Privacy Policy v2026.12-v2 & explicit Gemini AI training/verification disclosure
+│   ├── auth.py                # Phase 7: PBKDF2-HMAC-SHA256 hashing, HS256 JWT bearer/query/cookie auth, consent gate check
+│   ├── storage.py             # Phase 7: StorageBackend (FirestoreGCSBackend + SQLiteLocalBackend) + UserScopedStore
+│   ├── schemas.py             # Phase 8: Auth, PrivacyPolicy, TransactionStudio, EvidenceVault, DisputeCase v2 models
+│   ├── data_store.py          # Phase 8: Compatibility bridge & prompt-safe anti-leakage helpers
+│   ├── gemini_service.py      # Phase 8: Reads evidence bytes directly from GCS/SQLite UserScopedStore for multimodal calls
+│   └── main.py                # Phase 8: Mounts Auth, Privacy, Transactions Studio, Evidence Vault, Cases, & Reset APIs
+├── frontend/src/
+│   ├── components/
+│   │   ├── AuthConsentGate.tsx    # Phase 9: Asymmetric split entry + mandatory Privacy Policy & AI Consent checkbox
+│   │   ├── PrivacyPolicyModal.tsx # Phase 9: Full readable Privacy Policy & AI Data Terms modal
+│   │   └── DataEvidenceStudio.tsx # Phase 9: 3-zone Prep Blueprint, Live CSV/JSON/Single Ledger, & Evidence Vault Composer
+│   └── ...                        # Phase 9: Upgraded Header + 3-column Triage Desk in Geist + Geist Mono + Veridian #0F766E
+└── smoke_test.py              # Phase 8: Multi-user isolation, privacy consent enforcement, studio ingestion, & --live-gemini
+```
+
+---
+
+## Phase 6: Git `v1.0.0` Tag & `release/v1.0.0` Preservation + `DESIGN.md` Semantic Design System (`/taste-design`)
+
+**Goal:** Lock the working `v1.0.0` submission commit (`0c43d32`) safely in Git before any v2 edits land, and establish `DESIGN.md` at the repository root as the single visual source of truth following `.agents/skills/taste-design/SKILL.md` and `.agents/skills/gemini-frontend-design/SKILL.md`.
+
+**Files to create/update:**
+- Git refs: `v1.0.0` tag and `release/v1.0.0` backup branch on `0c43d32`
+- `DESIGN.md` (new at repo root)
+- `plan.md` (this Phases 6–10 architectural roadmap)
+
+**Steps:**
+1. Snapshot `0c43d32` prior to modifying application code:
+   ```bash
+   git tag -a v1.0.0 0c43d32 -m "FinGuard AI v1.0.0 baseline submission"
+   git branch release/v1.0.0 0c43d32
+   git push origin v1.0.0 release/v1.0.0
+   ```
+   Verify Cloud Run `finguard-ai` (`https://finguard-ai-gxvdltse5a-el.a.run.app/health`) remains live and unmodified.
+2. Author `DESIGN.md` encoding the **Swiss Private Banking Desk** semantic design system:
+   - **Atmosphere:** Density `7/10`, Variance `6/10`, Motion `5/10` — daylight institutional clarity, crisp `1px` hairlines (`#E4E4E7`), zero nested card cages, immediate workspace opening without marketing hero banners.
+   - **Color Calibration:** Alabaster Canvas (`#FAFAFA`), Pure Ledger Sheet (`#FFFFFF`), Warm Stone Tint (`#F4F4F5`), Charcoal Ink (`#18181B`, never `#000000`), Muted Graphite (`#52525B` / `#71717A`, WCAG AA `>= 4.5:1`), and **single brand accent** Veridian Teal (`#0F766E`, hover `#115E59`, wash `#F0FDFA`, border `#99F6E4`, saturation `< 80%`). Semantic data-only status tokens strictly restricted to data cells (`#15803D` Low, `#B45309` Medium, `#BE123C` High). Zero Indigo/purple/neon glows.
+   - **Typography:** `Geist` (display & UI prose, `-0.025em` display tracking, sentence-case labels, `<= 65ch` prose, 3-size body discipline + 1 compact table step) paired with `Geist Mono` (`tabular-nums` mandatory on all INR amounts, `0–100` scores, latencies, `CASE-*`/`TXN-*`/`ACC-*`/`RULE-*` IDs, SHA-256 prefixes, and IST timestamps). `Inter` and all serif fonts strictly banned.
+   - **Component, Layout, Motion, & Anti-Pattern Specs:** Tactile `-1px` active button press, non-button segmented mode/filter switches, exact-dimension skeletal shimmers, `180ms cubic-bezier(0.22, 1, 0.36, 1)` explicit property transitions (never `transition: all`), `@media (prefers-reduced-motion: reduce)`, and zero emojis anywhere.
+
+**Verification commands:**
+```bash
+git tag -l "v1.0.0"
+git branch --list "release/v1.0.0"
+test -f DESIGN.md && wc -l DESIGN.md plan.md
+```
+
+**Done when:** `v1.0.0` and `release/v1.0.0` point cleanly to `0c43d32`, `DESIGN.md` defines all 7 semantic sections with exact hex/type/motion rules and zero banned patterns, and `plan.md` documents Phases 6–10 while preserving Phases 1–5 verbatim.
+
+**Fallback:** If remote push of `v1.0.0` is deferred until final integration, verify local tag `git rev-parse v1.0.0` equals `0c43d32` before staging any v2 commits.
+
+**Commit message:** `Add DESIGN.md semantic design system and Phases 6-10 v2 plan`
+
+---
+
+## Phase 7: 3-Tier Persistence Layer, Multi-User Auth, & Mandatory Privacy Policy / AI Consent Gate
+
+**Goal:** Implement true stateless multi-user persistence across **Cloud Firestore** (`(default)` Native database in `asia-south1` under `gdp-event-zrbwsy`) + **Cloud Storage** (`gs://finguard-ai-v2-evidence-zrbwsy` private multimodal blobs) with automatic offline **SQLite + local disk** parity, secured by `PyJWT` + `PBKDF2-HMAC-SHA256` authentication and a mandatory pre-signup Privacy Policy & AI Model Training/Verification Consent Gate.
+
+**Files to create/update:**
+- `requirements.txt`
+- `app/privacy_policy.py`
+- `app/auth.py`
+- `app/storage.py`
+
+**Steps:**
+1. Update `requirements.txt` with official GCP 3-tier persistence and stateless JWT packages (keeping stdlib `hashlib.pbkdf2_hmac` for compiler-free Docker builds):
+   - `google-cloud-firestore>=2.19.0`, `google-cloud-storage>=2.18.0`, `PyJWT>=2.9.0` alongside `fastapi`, `uvicorn[standard]`, `pydantic>=2.0`, `google-genai>=3.8.0`, `python-multipart`, `httpx`.
+2. Implement `app/privacy_policy.py` (`PRIVACY_POLICY_VERSION = "2026.12-v2"`):
+   - Exposes structured policy metadata (`version`, `effective_date`, `title`, `summary_points`, `sections`, `consent_checkbox_label`) for `GET /api/auth/privacy-policy`.
+   - Explicitly discloses that user-uploaded test transactions, dispute claims, and multimodal PNG/JPG/PDF evidence files are transmitted to Google Gemini AI models (`gemini-4-hydrogen`, `gemini-helium`, `gemini-4-neon`) for fraud verification, risk scoring, grounded Q&A, and AI model training, evaluation, and quality improvement purposes.
+   - Includes the synthetic/authorized test-data covenant (no live unredacted PAN/CVV/Aadhaar secrets) and per-user workspace isolation & reset rights.
+3. Implement `app/auth.py`:
+   - Password hashing via `hashlib.pbkdf2_hmac("sha256", password, salt, 310_000)` verified with `hmac.compare_digest`.
+   - HS256 JWT issuance and verification (`FINGUARD_JWT_SECRET` in production Secret Manager; safe local dev fallback with startup warning) resolved from `Authorization: Bearer <token>`, `?token=` query parameter (for inline `<img>`, PDF previews, and template downloads), or HTTP-only session cookie.
+   - Strict consent enforcement: both `signup` and 1-click `demo` session creation reject requests with `HTTP 400` unless `privacy_consent_accepted == True` and `privacy_policy_version == PRIVACY_POLICY_VERSION`, persisting `privacy_consented_at_ist` on the user record.
+4. Implement `app/storage.py` with `StorageBackend` + `UserScopedStore`:
+   - **`FirestoreGCSBackend` (Cloud Run production):** Idempotently seeds `baseline_transactions` (`304`), `baseline_cases` (`12`), and `baseline_evidences` (`6`) in chunked `WriteBatch` commits (`<= 400` ops) guarded by `system_meta/seed_v2`. Isolates per-user state under `users/{user_id}/{transactions,evidences,cases,triage_runs,audit_logs,qa_messages}` and stores private evidence blobs at `gs://finguard-ai-v2-evidence-zrbwsy/users/{user_id}/evidence/{filename}` (`GCS_EVIDENCE_BUCKET=finguard-ai-v2-evidence-zrbwsy`).
+   - **`SQLiteLocalBackend` (Local dev & CI smoke tests):** Full schema and behavioral parity in `.local_data/finguard_v2.db` (WAL mode) + `uploads/{user_id}/` when `STORAGE_BACKEND=sqlite` or offline.
+   - **`UserScopedStore`:** Merges baseline + user-uploaded records according to `scope` (`all` | `custom` | `baseline`), preserves the strict prompt anti-leakage filter (`get_prompt_safe_case`), and streams raw evidence bytes (`read_evidence_bytes`) directly to Gemini 4 multimodal verification.
+
+**Verification commands:**
+```bash
+source .venv/bin/activate && pip install -r requirements.txt
+STORAGE_BACKEND=sqlite python3 -c "from app.storage import create_storage_backend; b = create_storage_backend(); print(b.backend_name)"
+```
+
+**Done when:** Both `SQLiteLocalBackend` and `FirestoreGCSBackend` implement the full `StorageBackend` contract, baseline `12` cases / `304` transactions / `6` evidences seed idempotently, and `auth.py` enforces PBKDF2-HMAC-SHA256 + JWT + mandatory Privacy Policy consent.
+
+**Fallback:** If Firestore/GCS credentials are absent in a local shell, `STORAGE_BACKEND=auto` seamlessly falls back to `SQLiteLocalBackend` without crashing startup, while Cloud Run explicitly pins `STORAGE_BACKEND=firestore`.
+
+**Commit message:** `Add 3-tier Firestore/GCS and SQLite storage backends with JWT auth and privacy consent`
+
+---
+
+## Phase 8: Data & Evidence Studio Backend APIs, Ledger-Linked Disputes, & Multi-User Smoke Suite
+
+**Goal:** Expose authenticated REST APIs for the Data & Evidence Studio (CSV/JSON bulk transaction ingestion, real-time single transaction entry, downloadable templates, multi-file Evidence Vault, ledger-linked dispute creation, attaching evidence to existing cases, persisted Q&A history, and per-user workspace reset) while upgrading `gemini_service.py` and `smoke_test.py`.
+
+**Files to create/update:**
+- `app/schemas.py`
+- `app/data_store.py`
+- `app/gemini_service.py`
+- `app/main.py`
+- `smoke_test.py`
+
+**Steps:**
+1. Extend `app/schemas.py` with Pydantic v2 schemas for Auth & Privacy (`PrivacyPolicyResponse`, `SignupRequest`, `LoginRequest`, `DemoSessionRequest`, `UserProfile`, `AuthTokenResponse`), Transactions Studio (`TransactionCreateRequest`, `TransactionRecord`, `TransactionBulkUploadResponse`), Evidence Vault (`EvidenceRecord`), and Dispute Management (`CreateDisputeCaseRequest`, `AttachEvidenceRequest`, `QAMessageRecord`).
+2. Update `app/gemini_service.py` so `_build_multimodal_evidence_blocks` reads `(bytes, mime_type)` via `data_store.read_evidence_bytes(filename)` first (supporting GCS blobs and SQLite local user uploads seamlessly across PNG, JPEG, and PDF) while preserving exact Gemini 4 model routing (`gemini-4-hydrogen` -> `gemini-helium` -> `gemini-4-neon` + fallback), thinking levels, HITL policy rules, and anti-leakage guarantees.
+3. Wire all v2 endpoints in `app/main.py`:
+   - Public health check `GET /health` reporting `version: "2.0.0"`, `db_backend`, `gcs_bucket_configured`, `mock_mode`, `has_gemini_api_key`, `model_routing`, `cases_loaded`, and `transactions_loaded`.
+   - Auth & Privacy: `GET /api/auth/privacy-policy`, `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/demo`, `GET /api/auth/me`, `POST /api/auth/logout`, and `POST /api/workspace/reset`.
+   - Transactions Studio: `GET /api/transactions`, `POST /api/transactions` (real-time single transaction entry), `POST /api/transactions/upload` (bulk `.csv` / `.json` validation & import up to 500 rows), and `GET /api/transactions/templates/{fmt}` (`csv` | `json`).
+   - Evidence Vault: `GET /api/evidences`, `POST /api/evidences/upload` (multi-file PNG/JPG/JPEG/PDF `<= 10 MB` with SHA-256 digest), and authenticated/baseline `GET /evidence/{filename}`.
+   - Dispute Cases & Investigation: `GET /api/cases` (`scope=all|custom|baseline`), `POST /api/cases` (ledger-linked dispute creation using real `primary_txn_id` + `related_txn_ids` + vault `evidence_filenames`), `POST /api/cases/{case_id}/evidences` (attach extra evidence to any case), `POST /api/cases/upload-custom`, `GET /api/cases/{case_id}` (including persisted `qa_history` and `audit_log`), `POST /api/cases/{case_id}/triage`, `POST /api/cases/{case_id}/actions/approve`, and `POST /api/cases/{case_id}/qa`.
+4. Expand `smoke_test.py` to verify:
+   - Public `/health` contract (`v2.0.0`).
+   - Mandatory Privacy Policy gate (`HTTP 400` when `privacy_consent_accepted=False`, `HTTP 200` + JWT when `True`).
+   - Multi-user data isolation: User A imports CSV transactions, records a live transaction, uploads PNG evidence to the Vault, raises a ledger-linked dispute, runs triage, approves an HITL action, and logs Q&A; User B starts an isolated Demo Workspace and observes clean baseline data with zero cross-tenant leakage.
+   - Attaching new evidence to an existing case + per-user `POST /api/workspace/reset`.
+   - `--live-gemini` real Gemini 4 API verification.
+
+**Verification commands:**
+```bash
+source .venv/bin/activate
+MOCK_MODE=1 STORAGE_BACKEND=sqlite python smoke_test.py
+set -a && source .env && set +a
+MOCK_MODE=0 STORAGE_BACKEND=sqlite python smoke_test.py --live-gemini
+```
+
+**Done when:** `smoke_test.py` passes both offline multi-user persistence/isolation checks and `--live-gemini` multi-model verification with zero regressions on `CASE-001`, `CASE-007`, and `CASE-009`.
+
+**Fallback:** Keep `POST /api/cases/upload-custom` backward-compatible alongside the new 2-step Studio Vault + `POST /api/cases` workflow so quick modal uploads from the Triage Desk also persist cleanly.
+
+**Commit message:** `Wire v2 Data & Evidence Studio APIs, GCS multimodal streaming, and multi-user smoke tests`
+
+---
+
+## Phase 9: Frontend `/taste-design` Overhaul, Auth/Privacy Gate, & 3-Zone Data & Evidence Studio
+
+**Goal:** Rebuild the React + TypeScript + Tailwind analyst interface in `frontend/` strictly to `DESIGN.md` (`Geist` + `Geist Mono`, Veridian Teal `#0F766E`, Zinc neutrals, `1px` hairlines, zero Indigo/purple, zero `transition-all`, zero emojis), adding `AuthConsentGate`, `PrivacyPolicyModal`, the 3-zone `DataEvidenceStudio`, and an upgraded 3-column Triage Command Center.
+
+**Files to create/update:**
+- `frontend/index.html`
+- `frontend/src/index.css`
+- `frontend/src/types.ts`
+- `frontend/src/api.ts`
+- `frontend/src/App.tsx`
+- `frontend/src/components/AuthConsentGate.tsx`
+- `frontend/src/components/PrivacyPolicyModal.tsx`
+- `frontend/src/components/DataEvidenceStudio.tsx`
+- `frontend/src/components/{Header,CaseQueue,CaseHeaderCard,EvidenceViewer,RiskAssessmentPanel,TransactionHistoryTable,RightColumnTabs,ActionAuditPanel,QACopilotPanel,UploadCaseModal}.tsx`
+
+**Steps:**
+1. Configure `Geist` (`400..700`) and `Geist Mono` (`400..600`) in `frontend/index.html` via `<link rel="preconnect">`, and define semantic CSS custom properties, `tabular-nums` helpers, explicit transition utilities, skeletal shimmer keyframes, and `@media (prefers-reduced-motion: reduce)` rules in `frontend/src/index.css`.
+2. Update `frontend/src/types.ts` and `frontend/src/api.ts` for JWT bearer storage (`finguard_v2_token`), `401` session expiry reset, `withAuthToken(url)` media/template URL helper, Auth/Privacy calls, Data Scope filtering (`all` | `custom` | `baseline`), Studio transaction/evidence/case endpoints, and persisted `qa_history`.
+3. Build `AuthConsentGate.tsx` and `PrivacyPolicyModal.tsx`:
+   - Asymmetric `7:5` editorial split on `#FAFAFA` (`min-h-[100dvh]`, zero `< 13px` text above the fold, zero eyebrow kickers above `<h1>`).
+   - Segmented mode switch (`Instant Demo Workspace` | `Create Account` | `Sign In`) with mandatory Privacy Policy & Gemini AI training/verification consent checkbox and full policy reader modal gating signup and demo launch.
+4. Build `DataEvidenceStudio.tsx` with 3 interactive zones:
+   - **Zone 1 — Preparation Blueprint & Scenario Seeders:** Field specification, `RULE-*` cross-verification guide (`RULE-EVID-01`, `RULE-EVID-02`, `RULE-VEL-01`, `RULE-GEO-01`, `RULE-UPI-01`, `RULE-FP-01`), CSV/JSON template downloads, and 1-click live test scenario presets (*Altered Restaurant Invoice*, *UPI Mule Burst*, *Legitimate Corporate Hotel*).
+   - **Zone 2 — Live Transaction Ledger:** Drag-and-drop `.csv` / `.json` bulk uploader + inline real-time transaction entry form + searchable `Geist Mono` `tabular-nums` ledger with 1-click `Dispute this txn` handoff.
+   - **Zone 3 — Multi-File Evidence Vault & Dispute Composer:** Multi-file PNG/JPG/PDF uploader (`<= 10 MB`, SHA-256 prefix, preview) + Ledger-Linked Dispute Request form (`Primary transaction`, `Related transactions`, `Claimed amount`, `Customer claim`) opening newly created disputes directly in the Triage Desk.
+5. Overhaul `Header.tsx` (single-line masthead with `Triage Desk` | `Data & Evidence Studio` switch, `Data scope` selector, DB/Gemini status, `Reset workspace`, and `Sign out`) and all 3-column Triage Command Center components (`EvidenceViewer.tsx` gains inline `+ Attach evidence` onto existing cases; `QACopilotPanel.tsx` renders persisted `qa_history`).
+
+**Verification commands:**
+```bash
+cd frontend && npm run typecheck && npm run build
+grep -rn "indigo-" frontend/src/ && echo "FAIL: indigo found" || echo "PASS: zero indigo"
+grep -rn "transition-all" frontend/src/ && echo "FAIL: transition-all found" || echo "PASS: explicit transitions"
+```
+
+**Done when:** `npm run typecheck` and `npm run build` succeed with zero errors, `frontend/src/` has zero `indigo-*` classes, zero `transition-all`, and zero emojis, and both desktop and `390x844` mobile layouts adhere strictly to `DESIGN.md`.
+
+**Fallback:** If a complex interactive preset encounters edge cases, prioritize core CSV/JSON upload, single live transaction entry, multi-file Evidence Vault upload, and ledger-linked dispute submission.
+
+**Commit message:** `Implement Swiss Private Banking Desk UI, Auth/Privacy Consent Gate, and Data & Evidence Studio`
+
+---
+
+## Phase 10: Separate Cloud Run Deployment (`finguard-ai-v2`), E2E Verification, Dual-URL `README.md`, & `v2.0.0` Tag
+
+**Goal:** Provision/verify Tier-3 GCP resources under active `gcloud` account **`morsu.gr000@gmail.com`** and deploy FinGuard AI v2.0 to a **separate** Cloud Run service **`finguard-ai-v2`** in **`gdp-event-zrbwsy`** (`asia-south1`) — keeping the original v1 baseline `finguard-ai` (`v1.0.0`) completely live and untouched as a submission backup — then verify multi-user Firestore + GCS + live Gemini 4 execution end-to-end, update `README.md` with both live URLs, and tag `v2.0.0`.
+
+**Files to create/update:**
+- `.gitignore` & `.gcloudignore` (exclude `.local_data/`, `*.db`, `uploads/`, `.env`)
+- `Dockerfile` (verify multi-stage `node:22-slim` -> `python:3.13-slim` includes new `app/*.py` modules and non-root `appuser` writable `/tmp` if needed)
+- `README.md` (document v2.0 primary Cloud Run URL + v1.0 backup Cloud Run URL, 3-tier Firestore/GCS architecture, Privacy Consent Gate, and Data & Evidence Studio)
+- `screenshots/v2_*` (fresh desktop & mobile captures of Auth Consent Gate, Data & Evidence Studio, and Triage Desk)
+
+### Mandatory `gcloud` 4-Step Validation & Deployment Plan (per `gcloud` & `cloud-run-basics` skills)
+
+- **Step 1 — Syntax Validation via `gcloud help <leaf_command>`:**
+  Validate leaf commands prior to execution:
+  - `gcloud help firestore databases list` & `gcloud help firestore databases create`
+  - `gcloud help storage buckets list` & `gcloud help storage buckets create`
+  - `gcloud help secrets list` & `gcloud help secrets create`
+  - `gcloud help run deploy`, `gcloud help run services describe`, & `gcloud help logging read`
+- **Step 2 — Parameter & Dry-Run Verification:**
+  - Active `gcloud` account: `--account=morsu.gr000@gmail.com` (never switch active account away from `morsu.gr000@gmail.com`).
+  - Target project: `--project=gdp-event-zrbwsy`, location/region: `asia-south1`, non-interactive `--quiet`.
+  - Dry-run availability check: `firestore databases create`, `storage buckets create`, `secrets create`, and `run deploy` do **not** support `--dry-run` or `--validate-only`.
+- **Step 3 — Read-Only Discovery Pre-Flight (Single command per call, explicit data reduction):**
+  ```bash
+  gcloud firestore databases list --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --limit=5 --format="json(name,locationId,type)" --quiet
+  gcloud storage buckets list --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --limit=10 --format="json(name,location)" --quiet
+  gcloud secrets list --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --limit=10 --format="table(name,createTime)" --quiet
+  gcloud run services list --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --region=asia-south1 --limit=10 --format="table(metadata.name,status.url)" --quiet
+  ```
+- **Step 4 — Provisioning & Separate Service Deployment (Respecting Denylist Guardrails):**
+  > **Safety Guardrail:** Never autonomously enable disabled GCP APIs (`gcloud services enable`), delete resources, or modify IAM policy bindings (`add-iam-policy-binding`). If pre-flight or deployment indicates a disabled API or missing runtime service account role (`roles/datastore.user`, `roles/storage.objectAdmin`, `roles/secretmanager.secretAccessor`), pause and request explicit confirmation from Govardhan.
+
+  1. Create Firestore `(default)` Native database in `asia-south1` under `gdp-event-zrbwsy` (only if absent in Step 3):
+     ```bash
+     gcloud firestore databases create --database="(default)" --location=asia-south1 --type=firestore-native --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --quiet
+     ```
+  2. Create private GCS evidence bucket `gs://finguard-ai-v2-evidence-zrbwsy` (only if absent in Step 3):
+     ```bash
+     gcloud storage buckets create gs://finguard-ai-v2-evidence-zrbwsy --location=asia-south1 --uniform-bucket-level-access --public-access-prevention --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --quiet
+     ```
+  3. Create `finguard-jwt-secret` in Secret Manager in `gdp-event-zrbwsy` from an ephemeral 256-bit random file (only if absent in Step 3; `gemini-api-key` already exists in `gdp-event-zrbwsy`; delete `/tmp/fg_jwt_secret.txt` immediately and never print the secret):
+     ```bash
+     gcloud secrets create finguard-jwt-secret --data-file=/tmp/fg_jwt_secret.txt --project=gdp-event-zrbwsy --account=morsu.gr000@gmail.com --quiet
+     ```
+  4. Deploy **new** Cloud Run service **`finguard-ai-v2`** in `gdp-event-zrbwsy` (leaving **`finguard-ai`** v1 baseline untouched):
+     ```bash
+     gcloud run deploy finguard-ai-v2 \
+       --source=. \
+       --region=asia-south1 \
+       --project=gdp-event-zrbwsy \
+       --account=morsu.gr000@gmail.com \
+       --no-invoker-iam-check \
+       --set-env-vars=MOCK_MODE=0,STORAGE_BACKEND=firestore,GOOGLE_CLOUD_PROJECT=gdp-event-zrbwsy,GCS_EVIDENCE_BUCKET=finguard-ai-v2-evidence-zrbwsy \
+       --set-secrets=GEMINI_API_KEY=gemini-api-key:latest,FINGUARD_JWT_SECRET=finguard-jwt-secret:latest \
+       --quiet
+     ```
+     *(Fallback if `--no-invoker-iam-check` is rejected by org/IAM policy: substitute `--allow-unauthenticated`.)*
+
+**Verification commands:**
+```bash
+# 1. Confirm v1 backup service remains 100% untouched and healthy:
+curl -s https://finguard-ai-gxvdltse5a-el.a.run.app/health | python3 -m json.tool
+
+# 2. Retrieve v2 service URL in gdp-event-zrbwsy and verify Firestore + Live Gemini health:
+gcloud run services describe finguard-ai-v2 \
+  --region=asia-south1 \
+  --project=gdp-event-zrbwsy \
+  --account=morsu.gr000@gmail.com \
+  --format="value(status.url)" --quiet
+curl -s <FINGUARD_V2_URL>/health | python3 -m json.tool
+# Expect: "version": "2.0.0", "mock_mode": false, "has_gemini_api_key": true, "db_backend": "firestore", "gcs_bucket_configured": true
+
+# 3. Verify secrets & Git authorship hygiene before tagging v2.0.0:
+git ls-files | grep -E '(^|/)\.env|\.db$' && echo "ERROR: tracked secret/db!" || echo "clean"
+git log -n 8 --format='%h %an <%ae> | %s'
+git tag -a v2.0.0 -m "FinGuard AI v2.0.0 — 3-tier Firestore/GCS persistence, Privacy Gate, Data Studio, and Swiss Private Banking UI"
+```
+
+**Done when:**
+1. Backup v1 URL (`https://finguard-ai-gxvdltse5a-el.a.run.app/health`) still returns HTTP 200 untouched.
+2. Live `<FINGUARD_V2_URL>/health` reports `version: "2.0.0"`, `db_backend: "firestore"`, `gcs_bucket_configured: true`, and `mock_mode: false`.
+3. End-to-end browser verification on `<FINGUARD_V2_URL>` (desktop + `390x844` mobile) confirms: unconsented signup blocked -> Privacy Policy modal & consent accepted -> CSV/live transaction added in Studio -> PNG/PDF uploaded to GCS Evidence Vault -> ledger-linked dispute created -> live Gemini 4 triage, HITL approval, and Q&A persisted across hard browser refresh -> second Demo user sees isolated baseline without User 1's custom records.
+4. `README.md` documents both `finguard-ai-v2` (primary) and `finguard-ai` (`v1.0.0` backup), and Git tag `v2.0.0` is pushed cleanly under `govardhan-morsu` authorship with zero secrets or AI trailers.
+
+**Fallback:** If Cloud Firestore or GCS IAM bindings require manual owner action that cannot be completed immediately, deploy `finguard-ai-v2` with `STORAGE_BACKEND=sqlite` as an interim revision while awaiting IAM approval, then re-deploy with `STORAGE_BACKEND=firestore` once granted — never altering `finguard-ai` (`v1.0.0`).
+
+**Commit message:** `Deploy finguard-ai-v2 3-tier service, update dual-URL README, and add v2 screenshots`
+
+---
+
+## v2.0 Execution Wave Summary
+
+| Phase | Focus | Primary Deliverables | Backup Impact |
+|---|---|---|---|
+| **Phase 6** | Snapshot & Semantic Design | `v1.0.0` tag + `release/v1.0.0` branch on `0c43d32`, `DESIGN.md`, `plan.md` Phases 6–10 | Locks `v1.0.0` untouched |
+| **Phase 7** | 3-Tier Storage & Auth/Consent | `app/privacy_policy.py`, `app/auth.py`, `app/storage.py` (Firestore + GCS + SQLite parity) | Zero impact on `finguard-ai` |
+| **Phase 8** | Data & Evidence Studio APIs | `app/schemas.py`, `app/main.py`, `app/gemini_service.py`, `smoke_test.py` | Zero impact on `finguard-ai` |
+| **Phase 9** | `/taste-design` UI Overhaul | `AuthConsentGate`, `PrivacyPolicyModal`, `DataEvidenceStudio`, `Geist` + `#0F766E` Triage Desk | Zero impact on `finguard-ai` |
+| **Phase 10** | Cloud Run `finguard-ai-v2` & Release | Firestore + GCS + `finguard-jwt-secret` + `finguard-ai-v2` live URL + `README.md` + `v2.0.0` tag | Keeps `finguard-ai` (`v1.0.0`) live in parallel |

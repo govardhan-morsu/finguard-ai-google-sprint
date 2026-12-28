@@ -21,11 +21,25 @@
       "source": "google-gemini/gemini-skills",
       "sourceType": "github"
     },
+    "gemini-frontend-design": {
+      "commit": "19edd061dae1c4d792928177b7b8a16f0de8e7b6",
+      "computedHash": "9a0cfd9094b4e4c762c4a218b0da34178453004bbf350baef81f3f31800dfd36",
+      "skillPath": "skills/gemini-frontend-design/SKILL.md",
+      "source": "google-gemini/demolab",
+      "sourceType": "github"
+    },
     "gemini-interactions-api": {
       "commit": "d2539b36e10eaa0bdf82cd317e7c2474e36b86a1",
       "computedHash": "6585e9f3de5ea5a5c56c95f4d0e8720b398ef138a8a833b4b75475edce75b91a",
       "skillPath": "skills/cloud/gemini-interactions-api/SKILL.md",
       "source": "google/skills",
+      "sourceType": "github"
+    },
+    "taste-design": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
       "sourceType": "github"
     }
   },
