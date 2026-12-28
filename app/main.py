@@ -1,17 +1,29 @@
-"""FastAPI application skeleton for FinGuard AI (Phase 1)."""
+"""FastAPI application for FinGuard AI (Gemini 4 multi-model fraud triage)."""
 
 from __future__ import annotations
 
+import logging
 import mimetypes
 import os
+import uuid
 from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse, HTMLResponse
 
-from .data_store import ALLOWED_UPLOAD_EXTENSIONS, APP_DIR, BASE_DIR, store
-from .schemas import ApprovalRequest, QARequest
+from .data_store import ALLOWED_UPLOAD_EXTENSIONS, APP_DIR, BASE_DIR, now_ist_iso, store
+from .gemini_service import (
+    GeminiServiceError,
+    build_simulated_execution_details,
+    get_model_config,
+    is_mock_mode,
+    run_case_qa,
+    run_full_triage,
+)
+from .schemas import ApprovalRequest, AuditEntry, QARequest, QAResponse, TriageResponse
+
+logger = logging.getLogger("finguard.api")
 
 FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"
 STATIC_DIR = APP_DIR / "static"
@@ -41,20 +53,11 @@ ASSET_MEDIA_TYPE_MAP: dict[str, str] = {
     ".map": "application/json",
 }
 
-DEFAULT_MODEL_FAST = "gemini-4-hydrogen"
-DEFAULT_MODEL_PRIMARY = "gemini-helium"
-DEFAULT_MODEL_ORCHESTRATOR = "gemini-4-neon"
-
 app = FastAPI(
     title="FinGuard AI",
     description="Autonomous multimodal fraud-triage and risk-modeling agent powered by Gemini 4.",
-    version="0.1.0",
+    version="0.2.0",
 )
-
-
-def is_mock_mode() -> bool:
-    """Parse MOCK_MODE from environment (defaults to False / '0')."""
-    return os.environ.get("MOCK_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def has_gemini_api_key() -> bool:
@@ -64,14 +67,7 @@ def has_gemini_api_key() -> bool:
 
 def get_model_routing() -> dict[str, str]:
     """Return verified Gemini 4 model routing configuration from environment or defaults."""
-    return {
-        "fast": os.environ.get("GEMINI_MODEL_FAST", DEFAULT_MODEL_FAST).strip() or DEFAULT_MODEL_FAST,
-        "primary": os.environ.get("GEMINI_MODEL_PRIMARY", DEFAULT_MODEL_PRIMARY).strip() or DEFAULT_MODEL_PRIMARY,
-        "orchestrator": (
-            os.environ.get("GEMINI_MODEL_ORCHESTRATOR", DEFAULT_MODEL_ORCHESTRATOR).strip()
-            or DEFAULT_MODEL_ORCHESTRATOR
-        ),
-    }
+    return get_model_config()
 
 
 def _serialize_model(value: Any) -> Any:
@@ -363,34 +359,95 @@ async def upload_custom_case(
     return _enrich_case_summary(created_case)
 
 
-@app.post("/api/cases/{case_id}/triage")
-def triage_case_stub(case_id: str) -> dict[str, Any]:
-    """Phase 2 stub for multi-model Gemini triage."""
+@app.post("/api/cases/{case_id}/triage", response_model=TriageResponse)
+def triage_case(case_id: str) -> TriageResponse:
+    """Run the 3-stage Gemini 4 multi-model triage pipeline for a dispute case."""
     if store.get_case(case_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Case '{case_id}' not found.")
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Multi-model Gemini triage is implemented in Phase 2 (gemini_service.py).",
-    )
+    try:
+        return run_full_triage(case_id, data_store=store)
+    except GeminiServiceError as exc:
+        logger.error("Gemini triage configuration/service error for %s: %s", case_id, exc)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Unexpected Gemini triage error for %s", case_id)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Gemini triage failed ({type(exc).__name__}): {str(exc)[:300]}",
+        ) from exc
 
 
 @app.post("/api/cases/{case_id}/actions/approve")
-def approve_action_stub(case_id: str, payload: ApprovalRequest) -> dict[str, Any]:
-    """Phase 2 stub for HITL action approval/rejection."""
+def approve_action(case_id: str, payload: ApprovalRequest) -> dict[str, Any]:
+    """Approve or reject a proposed HITL action and append an IST-timestamped audit log entry."""
     if store.get_case(case_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Case '{case_id}' not found.")
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail=f"HITL action approval for '{payload.action_id}' is implemented in Phase 2.",
+
+    latest_triage = store.get_triage_result(case_id)
+    if not isinstance(latest_triage, TriageResponse):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Case '{case_id}' has not been triaged yet. Run triage before approving actions.",
+        )
+
+    target_action = next(
+        (action for action in latest_triage.proposed_actions if action.action_id == payload.action_id),
+        None,
+    )
+    if target_action is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Action '{payload.action_id}' not found on case '{case_id}'.",
+        )
+
+    if target_action.status != "pending_approval":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Action '{payload.action_id}' is already '{target_action.status}'.",
+        )
+
+    new_status = "approved" if payload.decision == "approve" else "rejected"
+    target_action.status = new_status
+
+    exec_details, case_brief = build_simulated_execution_details(
+        target_action,
+        decision=payload.decision,
+        analyst_note=payload.analyst_note,
     )
 
+    entry = AuditEntry(
+        entry_id=f"AUD-{uuid.uuid4().hex[:8].upper()}",
+        case_id=case_id,
+        timestamp_ist=now_ist_iso(),
+        actor="analyst",
+        action=target_action.tool_name,
+        decision=new_status,
+        details=exec_details,
+        case_brief=case_brief,
+    )
+    store.append_audit_entry(case_id, entry)
+    latest_triage.audit_entries.append(entry)
 
-@app.post("/api/cases/{case_id}/qa")
-def case_qa_stub(case_id: str, payload: QARequest) -> dict[str, Any]:
-    """Phase 2 stub for grounded analyst Q&A copilot."""
+    return {
+        "case_id": case_id,
+        "action": target_action.model_dump(),
+        "audit_entry": entry.model_dump(),
+    }
+
+
+@app.post("/api/cases/{case_id}/qa", response_model=QAResponse)
+def case_qa(case_id: str, payload: QARequest) -> QAResponse:
+    """Answer a grounded analyst question about the dispute case using gemini-helium."""
     if store.get_case(case_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Case '{case_id}' not found.")
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Grounded Gemini Q&A copilot is implemented in Phase 2 (gemini_service.py).",
-    )
+    try:
+        return run_case_qa(case_id, payload.question, data_store=store)
+    except GeminiServiceError as exc:
+        logger.error("Gemini Q&A configuration/service error for %s: %s", case_id, exc)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
+    except Exception as exc:
+        logger.exception("Unexpected Gemini Q&A error for %s", case_id)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Gemini Q&A failed ({type(exc).__name__}): {str(exc)[:300]}",
+        ) from exc
