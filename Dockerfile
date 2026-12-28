@@ -1,3 +1,15 @@
+# Stage 1: Build Vite + React + TypeScript frontend
+FROM node:22-slim AS frontend-builder
+
+WORKDIR /frontend
+
+COPY frontend/package*.json ./
+RUN npm ci
+
+COPY frontend/ ./
+RUN npm run build
+
+# Stage 2: Python FastAPI runtime for Cloud Run
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -6,7 +18,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install dependencies first for Docker layer caching
+# Install Python dependencies first for Docker layer caching
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
@@ -16,11 +28,12 @@ RUN groupadd --system appuser \
     && mkdir -p /app/uploads \
     && chown -R appuser:appuser /app
 
-# Copy application code and runtime assets cleanly (never .env or dev docs)
+# Copy application code, runtime assets, and compiled React SPA cleanly
 COPY --chown=appuser:appuser app/ ./app/
 COPY --chown=appuser:appuser data/ ./data/
 COPY --chown=appuser:appuser evidence/ ./evidence/
 COPY --chown=appuser:appuser prompts/ ./prompts/
+COPY --from=frontend-builder --chown=appuser:appuser /frontend/dist/ ./app/static/
 
 USER appuser
 

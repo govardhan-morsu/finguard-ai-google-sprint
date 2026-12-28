@@ -47,17 +47,24 @@ To be created during implementation:
 
 ```text
 finguard-ai-google-sprint/
-├── .gitignore                 # Phase 1: excludes .env, __pycache__/, .venv/, .DS_Store, uploads/
-├── .gcloudignore              # Phase 1: excludes .env, .venv/, .git/, screenshots/, checklists/, demo/
-├── Dockerfile                 # Phase 1: python:3.13-slim, non-root user, uvicorn app.main:app on 0.0.0.0:$PORT
+├── .gitignore                 # Phase 1: excludes .env, __pycache__/, .venv/, .DS_Store, uploads/, frontend/node_modules/, frontend/dist/
+├── .gcloudignore              # Phase 1: excludes .env, .venv/, .git/, frontend/node_modules/, frontend/dist/, screenshots/, checklists/, demo/
+├── Dockerfile                 # Multi-stage: node:22-slim builds frontend/ -> python:3.13-slim copies dist/ to app/static/, non-root appuser, 0.0.0.0:$PORT
 ├── requirements.txt           # Phase 1: fastapi, uvicorn[standard], pydantic>=2, google-genai>=3.8.0, python-multipart, httpx
 ├── app/
 │   ├── __init__.py            # Phase 1: Python package marker
 │   ├── schemas.py             # Phase 1–2: Pydantic v2 models incl. PreTriageResult, FinGuardRiskAssessment, Q&A, approval
 │   ├── data_store.py          # Phase 1: loads data/ (strips ground-truth fields for prompts), resolves evidence/ paths
-│   ├── main.py                # Phase 1–2: FastAPI routes + serves app/static/index.html
+│   ├── main.py                # Phase 1–2: FastAPI routes + serves compiled React SPA (frontend/dist/ locally or app/static/ in Cloud Run)
 │   ├── gemini_service.py      # Phase 2: hydrogen -> helium -> neon (+ helium fallback), HITL tools, Q&A
-│   └── static/index.html      # Phase 4: single-file analyst dashboard UI
+│   └── static/                # Fallback placeholder; populated with compiled frontend/dist/ in multi-stage Dockerfile
+├── frontend/                  # Vite + React + TypeScript + Tailwind analyst dashboard
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts         # Proxies /api, /health, /evidence -> 127.0.0.1:8080; builds to frontend/dist/
+│   └── src/                   # Modular types, API client, formatting utils, and dashboard components
 ├── prompts/                   # Phase 1:
 │   ├── system_triage_agent.md
 │   ├── pretriage_prompt.md
@@ -321,32 +328,34 @@ Confirm: app binds `0.0.0.0:$PORT`, `.gcloudignore` excluded `.env`, and runtime
 
 ## Phase 4: Analyst dashboard UI, redeploy, and live end-to-end test
 
-**Goal:** A crisp, fintech-grade single-file dashboard (`static/index.html`) deployed to the live Cloud Run URL and verified end-to-end on `CASE-001`, `CASE-007`, and `CASE-009`.
+**Goal:** A crisp, fintech-grade Vite + React + TypeScript + Tailwind dashboard (`frontend/`, compiled into `app/static/` via the multi-stage `Dockerfile`) deployed to the live Cloud Run URL and verified end-to-end on `CASE-001`, `CASE-007`, and `CASE-009`.
 
 **Files to create/update:**
-- `app/static/index.html`
-- `app/main.py` (serve `app/static/index.html` at `GET /` if not already mounted)
+- `frontend/` (`package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/**`)
+- `app/main.py` (serves `frontend/dist/` locally or `app/static/` in Cloud Run at `GET /` and `GET /assets/{file_path:path}`)
+- `Dockerfile` (2-stage `node:22-slim` -> `python:3.13-slim` compiling `frontend/dist/` into `app/static/`)
 
 **Steps:**
-1. Build `static/index.html` with a responsive three-column fintech layout:
-   - **Header:** FinGuard AI branding, live status badge (`LIVE GEMINI API` green when `mock_mode=false`; amber `MOCK MODE` if `true`), model-routing badges (`hydrogen` / `helium` / `neon` — highlighting which model ran and flagging any Neon → Helium fallback), and `+ Upload Custom Case` modal (multipart POST to `/api/cases/upload-custom`).
-   - **Left column — Dispute Queue:** 12 cases with filter chips (`All`, `With Evidence`, `UPI`, `SME`, `False Positives`), channel badge, amount, and live risk-score pill.
+1. Build and polish the React + Tailwind dashboard in `frontend/` with a responsive three-column light-first fintech layout:
+   - **Header:** FinGuard AI branding, live status badge (`Live Gemini API` green when `mock_mode=false`; amber `MOCK MODE` if `true`), model-routing badges (`hydrogen` / `helium` / `neon` — highlighting which model ran and flagging any Neon → Helium fallback), and `+ Upload Custom Case` modal (multipart POST to `/api/cases/upload-custom`).
+   - **Left column — Dispute Queue:** 12 cases with search and filter chips (`All`, `With Evidence`, `Card`, `UPI`, `SME / NEFT`), channel badge, Indian-formatted INR amount (highlighting claimed vs ledger discrepancies), and live risk-score pill.
    - **Center column — Investigation Workspace:**
-     - Case header: title, account holder, segment, IST timestamp, ledger vs claimed INR (highlight mismatch like ₹4,850 vs ₹48,500), customer claim, `Run Gemini Triage` button with clear loading state (10–30s 3-model chain).
-     - Multimodal Evidence Viewer: inline PNG preview with zoom modal, PDF viewer/open link, drag-and-drop/attach file option for custom cases.
+     - Case header: title, account holder, segment, human-readable IST timestamp, ledger vs claimed INR highlight boxes (e.g. ₹4,850 vs ₹48,500), customer claim, `Run Gemini AI Triage` button with clear multi-step loading state (10–30s 3-model chain).
+     - Multimodal Evidence Viewer: inline PNG preview with click-to-zoom lightbox modal, PDF viewer/open link, drag-and-drop/attach file option for custom cases.
      - Explainable 0–100 Risk Gauge (`LOW` green / `MEDIUM` amber / `HIGH` red), confidence, per-step `models_used` + latency breakdown.
      - Evidence Finding badges (`MATCH` / `MISMATCH` / `TAMPERED` / `PHISHING_INDICATOR`).
      - Policy Signal cards citing `RULE-*` IDs and score impact.
-     - Step-by-step Reasoning Trace and recent account transaction history table.
+     - Collapsible Step-by-Step Reasoning Trace and recent account transaction history table.
    - **Right column — HITL Actions, Audit Log & Q&A Copilot:**
-     - Proposed function-calling actions with JSON argument preview and **Approve & Execute / Reject** buttons (clearly marking auto-executed `auto_resolve` when `score <= 25`).
+     - Proposed function-calling actions with plain-English titles, collapsible technical JSON parameter preview, and **Approve & Execute / Reject** buttons (clearly marking auto-executed `auto_resolve` when `score <= 25`).
      - Immutable (in-memory) IST-timestamped Audit Log showing executed/rejected actions and generated auditor-ready Case Briefs.
-     - Grounded Analyst Q&A Copilot with quick prompt chips (e.g., *"Compare the receipt evidence against the bank ledger"*, *"Why this risk score?"*, *"Summarize policy rules triggered"*).
-2. Ensure zero secrets, zero hardcoded triage results, and clean error states (e.g., if a live call times out).
-3. Test locally against `MOCK_MODE=0` (or quickly verify layout with `MOCK_MODE=1` and confirm amber banner shows), then redeploy to Cloud Run using the **same Phase 3 command** (`--source=.`, `--region=asia-south1`, `--project=gemini-sprints26hyd-1306`, `--no-invoker-iam-check`, `--set-env-vars=MOCK_MODE=0`, `--set-secrets=GEMINI_API_KEY=gemini-api-key:latest`, `--quiet`).
+     - Grounded Analyst Q&A Copilot with quick prompt chips (e.g., *"Compare the receipt against the bank ledger"*, *"Why was this risk score assigned?"*, *"Which policy rules were triggered?"*).
+2. Ensure zero secrets, zero ground-truth spoiler fields, zero hardcoded triage results, and clean error states (e.g., if a live call times out).
+3. Run `cd frontend && npx tsc --noEmit && npm run build`, test locally against `MOCK_MODE=0` (or quickly verify layout with `MOCK_MODE=1` and confirm amber banner shows), then redeploy to Cloud Run using the **same Phase 3 command** (`--source=.`, `--region=asia-south1`, `--project=gemini-sprints26hyd-1306`, `--no-invoker-iam-check`, `--set-env-vars=MOCK_MODE=0`, `--set-secrets=GEMINI_API_KEY=gemini-api-key:latest`, `--quiet`). Cloud Build runs the 2-stage `Dockerfile`, builds `frontend/dist/`, and embeds it into `app/static/`.
 
 **Verification commands:**
 ```bash
+cd frontend && npx tsc --noEmit && npm run build
 curl -s -o /dev/null -w '%{http_code} %{content_type}\n' <PUBLIC_URL>/
 curl -s <PUBLIC_URL>/health | python3 -m json.tool
 ```
@@ -359,7 +368,7 @@ Manual live browser checks on `<PUBLIC_URL>` (Incognito window):
 
 **Done when:** All 3 hero cases, HITL approval + audit log, Q&A copilot, and model-routing badges work end-to-end on the public Cloud Run URL with zero console errors and `MOCK_MODE=0`.
 
-**Fallback:** If UI implementation runs past ~60–90 minutes, adapt `finguard-sprint-kit/app/static/index.html` and add the model-routing badges and per-step latency display.
+**Fallback:** If UI polish runs past ~60–90 minutes, keep the core Vite + React dashboard in `frontend/` and prioritize hero-case triage, HITL approval, Q&A copilot, and model-routing/latency badges.
 
 **Commit message:** `Add analyst dashboard UI with HITL approvals and Q&A copilot`
 

@@ -10,9 +10,10 @@ from typing import Any, Optional
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse, HTMLResponse
 
-from .data_store import ALLOWED_UPLOAD_EXTENSIONS, APP_DIR, store
+from .data_store import ALLOWED_UPLOAD_EXTENSIONS, APP_DIR, BASE_DIR, store
 from .schemas import ApprovalRequest, QARequest
 
+FRONTEND_DIST_DIR = BASE_DIR / "frontend" / "dist"
 STATIC_DIR = APP_DIR / "static"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 
@@ -21,6 +22,23 @@ MEDIA_TYPE_MAP: dict[str, str] = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".pdf": "application/pdf",
+}
+
+ASSET_MEDIA_TYPE_MAP: dict[str, str] = {
+    ".js": "application/javascript",
+    ".mjs": "application/javascript",
+    ".css": "text/css",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".ico": "image/x-icon",
+    ".woff": "font/woff",
+    ".woff2": "font/woff2",
+    ".ttf": "font/ttf",
+    ".json": "application/json",
+    ".map": "application/json",
 }
 
 DEFAULT_MODEL_FAST = "gemini-4-hydrogen"
@@ -95,10 +113,35 @@ def _enrich_case_summary(case: dict[str, Any]) -> dict[str, Any]:
     return enriched
 
 
+def get_active_ui_dir() -> Path:
+    """Resolve active SPA directory: prefer frontend/dist/ when built, else fall back to app/static/."""
+    if (FRONTEND_DIST_DIR / "index.html").is_file():
+        return FRONTEND_DIST_DIR
+    return STATIC_DIR
+
+
+def _resolve_safe_asset_path(assets_dir: Path, file_path: str) -> Optional[Path]:
+    """Safely resolve a relative asset path inside assets_dir, rejecting any path traversal."""
+    if not file_path or "\x00" in file_path or "\\" in file_path or file_path.startswith("/"):
+        return None
+    parts = file_path.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        return None
+    if not assets_dir.is_dir():
+        return None
+    resolved_assets = assets_dir.resolve()
+    candidate = (resolved_assets / file_path).resolve()
+    if candidate == resolved_assets or not candidate.is_relative_to(resolved_assets):
+        return None
+    if not candidate.is_file():
+        return None
+    return candidate
+
+
 @app.get("/", response_class=HTMLResponse)
 def serve_root() -> Any:
-    """Serve app/static/index.html when present, or a clean placeholder page during Phase 1."""
-    index_path = STATIC_DIR / "index.html"
+    """Serve index.html from the active UI directory (frontend/dist/ or app/static/), or a placeholder."""
+    index_path = get_active_ui_dir() / "index.html"
     if index_path.is_file():
         return FileResponse(index_path, media_type="text/html")
 
@@ -120,7 +163,7 @@ def serve_root() -> Any:
 <body>
   <h1>FinGuard AI</h1>
   <div class="card">
-    <p>FastAPI backend skeleton is running. Analyst dashboard UI (<code>app/static/index.html</code>) will be served here once Phase 4 is built.</p>
+    <p>FastAPI backend skeleton is running. Analyst dashboard UI (<code>frontend/dist/index.html</code> or <code>app/static/index.html</code>) will be served here once built.</p>
     <ul>
       <li><a href="/health">/health</a> — service health &amp; Gemini 4 model routing</li>
       <li><a href="/api/cases">/api/cases</a> — synthetic dispute queue ({store.cases_count} cases)</li>
@@ -131,6 +174,28 @@ def serve_root() -> Any:
 </body>
 </html>"""
     return HTMLResponse(content=placeholder_html, status_code=status.HTTP_200_OK)
+
+
+@app.get("/assets/{file_path:path}")
+def serve_frontend_asset(file_path: str) -> FileResponse:
+    """Serve built Vite/React static assets safely from <active_ui_dir>/assets/."""
+    assets_dir = get_active_ui_dir() / "assets"
+    resolved = _resolve_safe_asset_path(assets_dir, file_path)
+    if resolved is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Asset not found.")
+
+    ext = resolved.suffix.lower()
+    media_type = ASSET_MEDIA_TYPE_MAP.get(ext) or mimetypes.guess_type(resolved.name)[0] or "application/octet-stream"
+    return FileResponse(path=resolved, media_type=media_type)
+
+
+@app.get("/favicon.svg")
+def serve_favicon() -> FileResponse:
+    """Serve favicon.svg from the active UI directory when present."""
+    favicon_path = get_active_ui_dir() / "favicon.svg"
+    if not favicon_path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Favicon not found.")
+    return FileResponse(path=favicon_path, media_type="image/svg+xml")
 
 
 @app.get("/health")
