@@ -255,6 +255,20 @@ class DataStore:
                 return candidate
         return None
 
+    def read_evidence_bytes(self, filename: str) -> Optional[tuple[bytes, str]]:
+        """Read raw bytes and MIME type for an evidence filename if resolvable locally."""
+        resolved = self.resolve_evidence_path(filename)
+        if resolved is None or not resolved.is_file():
+            return None
+        ext = resolved.suffix.lower()
+        mime_map = {
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".pdf": "application/pdf",
+        }
+        return (resolved.read_bytes(), mime_map.get(ext, "application/octet-stream"))
+
     def add_custom_case(
         self,
         *,

@@ -1,10 +1,12 @@
-"""Pydantic v2 schemas for FinGuard AI triage, HITL actions, audit log, and Q&A."""
+"""Pydantic v2 schemas for FinGuard AI v2.0 auth, privacy, Data Studio, triage, HITL, and Q&A."""
 
 from __future__ import annotations
 
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
+
+from .privacy_policy import PRIVACY_POLICY_VERSION
 
 PriorityLevel = Literal["LOW", "MEDIUM", "HIGH"]
 RiskBand = Literal["LOW", "MEDIUM", "HIGH"]
@@ -18,6 +20,196 @@ ToolName = Literal[
 ]
 ActionStatus = Literal["pending_approval", "auto_executed", "approved", "rejected"]
 ApprovalDecision = Literal["approve", "reject"]
+DataScope = Literal["all", "custom", "baseline"]
+
+
+# ---------------------------------------------------------------------------
+# Auth & Privacy Policy Schemas
+# ---------------------------------------------------------------------------
+
+
+class PrivacyPolicySection(BaseModel):
+    """Individual section of the FinGuard AI Privacy Policy."""
+
+    heading: str
+    body: str
+
+
+class PrivacyPolicyResponse(BaseModel):
+    """Structured Privacy Policy & AI consent payload."""
+
+    version: str
+    effective_date: str
+    title: str
+    summary_points: list[str]
+    sections: list[PrivacyPolicySection]
+    consent_checkbox_label: str
+
+
+class SignupRequest(BaseModel):
+    """Account registration payload requiring explicit Privacy Policy consent."""
+
+    email: str = Field(..., min_length=3, description="User email address.")
+    password: str = Field(..., min_length=6, description="Account password (at least 6 characters).")
+    display_name: str = Field(..., min_length=1, description="Analyst display name.")
+    organization: str = Field(default="", description="Optional institution or team name.")
+    privacy_consent_accepted: bool = Field(
+        default=False,
+        description="Must be True to register an account.",
+    )
+    privacy_policy_version: str = Field(
+        default=PRIVACY_POLICY_VERSION,
+        description="Version of the Privacy Policy accepted by the user.",
+    )
+
+
+class LoginRequest(BaseModel):
+    """Email + password sign-in payload."""
+
+    email: str = Field(..., min_length=3)
+    password: str = Field(..., min_length=1)
+
+
+class DemoSessionRequest(BaseModel):
+    """1-click isolated Demo Analyst workspace request requiring explicit privacy consent."""
+
+    display_name: str = Field(default="Demo Fraud Analyst")
+    privacy_consent_accepted: bool = Field(default=False)
+    privacy_policy_version: str = Field(default=PRIVACY_POLICY_VERSION)
+
+
+class UserProfile(BaseModel):
+    """Public user profile returned to authenticated sessions."""
+
+    user_id: str
+    email: str
+    display_name: str
+    organization: str = ""
+    is_demo: bool = False
+    privacy_consent_accepted: bool
+    privacy_policy_version: str
+    privacy_consented_at_ist: str
+    created_at_ist: str
+
+
+class AuthTokenResponse(BaseModel):
+    """JWT authentication response returned on signup, login, and demo launch."""
+
+    access_token: str
+    token_type: str = "bearer"
+    user: UserProfile
+
+
+class WorkspaceStats(BaseModel):
+    """Per-user workspace entity counts across baseline and custom scopes."""
+
+    baseline_cases: int
+    custom_cases: int
+    baseline_transactions: int
+    custom_transactions: int
+    baseline_evidences: int
+    custom_evidences: int
+
+
+class MeResponse(BaseModel):
+    """Authenticated session profile and workspace inventory counts."""
+
+    user: UserProfile
+    workspace_stats: WorkspaceStats
+
+
+# ---------------------------------------------------------------------------
+# Data & Evidence Studio Schemas
+# ---------------------------------------------------------------------------
+
+
+class TransactionCreateRequest(BaseModel):
+    """Real-time single test transaction creation payload."""
+
+    txn_id: Optional[str] = Field(default=None, description="Optional custom TXN-* identifier.")
+    account_id: str = Field(..., min_length=1, description="Account ID (e.g., ACC-1003 or ACC-TEST-01).")
+    account_holder: str = Field(..., min_length=1, description="Account holder full name.")
+    segment: str = Field(default="Retail", description="Customer segment (Retail or SME).")
+    timestamp_ist: Optional[str] = Field(default=None, description="ISO-8601 IST timestamp (+05:30).")
+    amount_inr: float = Field(..., gt=0, description="Transaction amount in INR (> 0).")
+    channel: str = Field(..., min_length=1, description="Payment rail (CARD_POS, CARD_ECOM, UPI, NEFT).")
+    merchant_name: str = Field(..., min_length=1, description="Merchant or beneficiary name.")
+    mcc: str = Field(default="5999", description="4-digit Merchant Category Code.")
+    mcc_category: str = Field(default="General Merchandise", description="Human-readable MCC category.")
+    city: str = Field(default="Hyderabad", description="Transaction city or origin.")
+    device_id: Optional[str] = Field(default=None, description="Device fingerprint identifier.")
+    ip_geo: Optional[str] = Field(default=None, description="IP address and geolocation label.")
+    status: str = Field(default="SETTLED", description="Ledger posting status (SETTLED, POSTED, DISPUTED).")
+
+
+class TransactionBulkUploadResponse(BaseModel):
+    """Summary returned after bulk CSV/JSON transaction import."""
+
+    imported_count: int
+    skipped_count: int
+    errors: list[str]
+    transactions: list[dict[str, Any]]
+
+
+class EvidenceRecord(BaseModel):
+    """Metadata record for a baseline or user-uploaded evidence file."""
+
+    evidence_id: str
+    filename: str
+    original_name: str
+    mime_type: str
+    size_bytes: int
+    sha256: str
+    doc_type: str
+    notes: str = ""
+    uploaded_at_ist: str
+    url: str
+    is_custom: bool
+
+
+class CreateDisputeCaseRequest(BaseModel):
+    """Payload to raise a new persistent dispute case linked to real ledger transactions."""
+
+    title: str = Field(..., min_length=1, description="Short descriptive dispute case title.")
+    primary_txn_id: str = Field(..., min_length=1, description="Primary disputed TXN-* ID from ledger.")
+    related_txn_ids: list[str] = Field(
+        default_factory=list,
+        description="Optional additional related TXN-* IDs on the account.",
+    )
+    claimed_amount_inr: Optional[float] = Field(
+        default=None,
+        gt=0,
+        description="Customer-claimed dispute amount in INR (defaults to primary transaction amount).",
+    )
+    customer_claim: str = Field(..., min_length=1, description="Customer dispute claim narrative.")
+    evidence_filenames: list[str] = Field(
+        default_factory=list,
+        description="List of Evidence Vault filenames to attach to this dispute.",
+    )
+
+
+class AttachEvidenceRequest(BaseModel):
+    """Payload to link one or more Evidence Vault files onto an existing dispute case."""
+
+    evidence_filenames: list[str] = Field(..., min_length=1)
+
+
+class QAMessageRecord(BaseModel):
+    """Persisted Q&A chat message for a dispute case."""
+
+    id: str
+    case_id: str
+    role: Literal["user", "assistant", "info"]
+    text: str
+    model_used: Optional[str] = None
+    latency_ms: Optional[int] = None
+    timestamp: str
+    timestamp_ist: str
+
+
+# ---------------------------------------------------------------------------
+# Core Gemini 4 Triage, HITL & Audit Schemas
+# ---------------------------------------------------------------------------
 
 
 class PreTriageResult(BaseModel):

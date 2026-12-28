@@ -2,5 +2,8 @@ fastapi
 uvicorn[standard]
 pydantic>=2.0
 google-genai>=3.8.0
+google-cloud-firestore>=2.19.0
+google-cloud-storage>=2.18.0
+PyJWT>=2.9.0
 python-multipart
 httpx

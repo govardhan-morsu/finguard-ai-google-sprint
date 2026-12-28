@@ -133,18 +133,35 @@ def _build_case_context_payload(
 
 def _build_multimodal_evidence_blocks(
     evidence_files: list[str],
-    data_store: DataStore,
+    data_store: Any,
 ) -> list[dict[str, Any]]:
     """Build Interactions API multimodal content blocks for attached PNG/JPG/PDF evidence."""
     blocks: list[dict[str, Any]] = []
     for filename in evidence_files:
-        resolved = data_store.resolve_evidence_path(filename)
-        if resolved is None or not resolved.is_file():
+        raw_bytes: Optional[bytes] = None
+        mime_type: Optional[str] = None
+
+        if hasattr(data_store, "read_evidence_bytes"):
+            byte_pair = data_store.read_evidence_bytes(filename)
+            if byte_pair is not None:
+                raw_bytes, mime_type = byte_pair
+
+        if raw_bytes is None and hasattr(data_store, "resolve_evidence_path"):
+            resolved = data_store.resolve_evidence_path(filename)
+            if resolved is not None and resolved.is_file():
+                raw_bytes = resolved.read_bytes()
+                ext_local = resolved.suffix.lower()
+                mime_type = IMAGE_MIME_TYPES.get(ext_local) or (
+                    "application/pdf" if ext_local == ".pdf" else None
+                )
+
+        if raw_bytes is None:
             logger.warning("Evidence file '%s' could not be resolved; skipping.", filename)
             continue
-        raw_bytes = resolved.read_bytes()
+
         b64_data = base64.b64encode(raw_bytes).decode("ascii")
-        ext = resolved.suffix.lower()
+        ext = Path(filename).suffix.lower()
+        effective_mime = (mime_type or "").lower()
 
         blocks.append(
             {
@@ -154,15 +171,20 @@ def _build_multimodal_evidence_blocks(
                 ),
             }
         )
-        if ext in IMAGE_MIME_TYPES:
+        if effective_mime in {"image/png", "image/jpeg"} or ext in IMAGE_MIME_TYPES:
+            img_mime = (
+                effective_mime
+                if effective_mime in {"image/png", "image/jpeg"}
+                else IMAGE_MIME_TYPES[ext]
+            )
             blocks.append(
                 {
                     "type": "image",
                     "data": b64_data,
-                    "mime_type": IMAGE_MIME_TYPES[ext],
+                    "mime_type": img_mime,
                 }
             )
-        elif ext == ".pdf":
+        elif effective_mime == "application/pdf" or ext == ".pdf":
             # gemini-helium renders 288 DPI page_image by default for PDF documents.
             blocks.append(
                 {
@@ -797,7 +819,11 @@ def _run_mock_triage(
         ev_findings = [
             EvidenceFinding(
                 file=fname,
-                status="TAMPERED" if discrepancy and fname.endswith(".png") else "MATCH",
+                status=(
+                    "TAMPERED"
+                    if discrepancy and fname.lower().endswith((".png", ".jpg", ".jpeg"))
+                    else "MATCH"
+                ),
                 detail=f"[MOCK_MODE=1] Offline simulated check of {fname}.",
                 ledger_value=f"₹{amount:,.0f}",
                 evidence_value=f"₹{claimed:,.0f}",

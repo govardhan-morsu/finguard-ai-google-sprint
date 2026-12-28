@@ -15,8 +15,12 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Runtime uploads
+# Runtime uploads & local SQLite data
 uploads/
+.local_data/
+*.db
+*.db-shm
+*.db-wal
 
 # Frontend (Vite + React)
 frontend/node_modules/

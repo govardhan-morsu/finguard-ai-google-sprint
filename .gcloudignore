@@ -12,6 +12,10 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 uploads/
+.local_data/
+*.db
+*.db-shm
+*.db-wal
 frontend/node_modules/
 frontend/dist/
 
