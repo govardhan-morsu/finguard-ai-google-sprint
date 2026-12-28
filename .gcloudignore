@@ -1,0 +1,23 @@
+# Never upload local secrets to Cloud Build
+.env
+.env.*
+
+# Git & local dev artifacts
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+uploads/
+
+# Non-runtime docs & assets
+.agents/
+skills-lock.json
+screenshots/
+checklists/
+demo/
+research.md
+plan.md

@@ -1,0 +1,305 @@
+txn_id,account_id,account_holder,segment,timestamp_ist,amount_inr,channel,merchant_name,mcc,mcc_category,city,device_id,ip_geo,status,is_synthetic
+TXN-20015,ACC-1008,Ananya Iyer,SME,2026-10-24T11:05:00+05:30,198000.0,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20016,ACC-1008,Ananya Iyer,SME,2026-11-24T11:12:00+05:30,204500.0,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10225,ACC-1023,Pooja Hegde-K,Retail,2026-12-01T09:20:00+05:30,3506.89,CARD_POS,HPCL Fuel Station,5541,Service Stations,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10158,ACC-1016,Deepika Bansal,Retail,2026-12-01T10:18:00+05:30,374.89,UPI,Uber India,4121,Ride Hailing,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10053,ACC-1018,Ritika Sen,Retail,2026-12-01T10:59:00+05:30,3489.62,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10137,ACC-1021,Rajeshwari Devi,SME,2026-12-01T12:12:00+05:30,1875.24,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10208,ACC-1009,Siddharth Kulkarni,Retail,2026-12-01T13:46:00+05:30,456.47,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10089,ACC-1008,Ananya Iyer,SME,2026-12-01T19:12:00+05:30,1205.93,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10071,ACC-1021,Rajeshwari Devi,SME,2026-12-01T19:52:00+05:30,1486.93,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10001,ACC-1021,Rajeshwari Devi,SME,2026-12-01T20:17:00+05:30,972.43,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10006,ACC-1009,Siddharth Kulkarni,Retail,2026-12-01T21:51:00+05:30,2814.06,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10235,ACC-1023,Pooja Hegde-K,Retail,2026-12-01T22:42:00+05:30,2145.74,CARD_POS,HPCL Fuel Station,5541,Service Stations,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10230,ACC-1009,Siddharth Kulkarni,Retail,2026-12-01T23:51:00+05:30,1324.68,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10055,ACC-1013,Arjun Malhotra,SME,2026-12-02T11:24:00+05:30,656.79,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10215,ACC-1005,Vikramaditya Rao,SME,2026-12-02T11:32:00+05:30,1163.27,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10108,ACC-1005,Vikramaditya Rao,SME,2026-12-02T12:30:00+05:30,1414.77,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10018,ACC-1011,Nikhil Joshi,Retail,2026-12-02T12:52:00+05:30,174.03,UPI,Uber India,4121,Ride Hailing,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10035,ACC-1010,Divya Menon,Retail,2026-12-02T12:56:00+05:30,1653.5,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10254,ACC-1005,Vikramaditya Rao,SME,2026-12-02T13:31:00+05:30,414.56,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10241,ACC-1021,Rajeshwari Devi,SME,2026-12-02T13:50:00+05:30,1307.58,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10145,ACC-1019,Manoj Tiwari,Retail,2026-12-02T14:34:00+05:30,2256.49,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10081,ACC-1010,Divya Menon,Retail,2026-12-02T23:22:00+05:30,3545.11,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10008,ACC-1011,Nikhil Joshi,Retail,2026-12-03T15:06:00+05:30,1308.99,UPI,Zomato Dining,5812,Restaurants,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10135,ACC-1014,Kavya Sundaram,Retail,2026-12-03T16:01:00+05:30,3346.68,CARD_POS,HPCL Fuel Station,5541,Service Stations,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10218,ACC-1021,Rajeshwari Devi,SME,2026-12-03T16:50:00+05:30,4373.73,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10090,ACC-1009,Siddharth Kulkarni,Retail,2026-12-03T21:17:00+05:30,1055.49,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10248,ACC-1018,Ritika Sen,Retail,2026-12-03T21:25:00+05:30,700.82,CARD_ECOM,Amazon India,5399,E-Commerce,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10069,ACC-1012,Lakshmi Prasad,Retail,2026-12-03T23:15:00+05:30,1814.01,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10049,ACC-1021,Rajeshwari Devi,SME,2026-12-04T09:25:00+05:30,1508.75,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10200,ACC-1023,Pooja Hegde-K,Retail,2026-12-04T09:40:00+05:30,785.4,UPI,Uber India,4121,Ride Hailing,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10047,ACC-1014,Kavya Sundaram,Retail,2026-12-04T10:42:00+05:30,1292.29,UPI,Apollo Pharmacy,5912,Pharmacies,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10041,ACC-1017,Harsha Vardhan,SME,2026-12-04T12:14:00+05:30,207.87,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10082,ACC-1008,Ananya Iyer,SME,2026-12-04T14:49:00+05:30,1390.92,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10013,ACC-1008,Ananya Iyer,SME,2026-12-04T15:17:00+05:30,48378.49,NEFT,Deccan Logistics LLP,4215,Courier & Freight,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10246,ACC-1011,Nikhil Joshi,Retail,2026-12-04T16:04:00+05:30,2539.98,CARD_ECOM,Amazon India,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10182,ACC-1007,Karthik Varma,Retail,2026-12-04T17:14:00+05:30,8306.5,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10141,ACC-1006,Meera Krishnan,Retail,2026-12-04T18:01:00+05:30,3958.22,CARD_POS,HPCL Fuel Station,5541,Service Stations,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10093,ACC-1009,Siddharth Kulkarni,Retail,2026-12-04T18:27:00+05:30,878.29,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10002,ACC-1005,Vikramaditya Rao,SME,2026-12-04T19:47:00+05:30,7691.24,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10112,ACC-1025,Nandini Rao,SME,2026-12-04T21:27:00+05:30,1339.35,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10168,ACC-1025,Nandini Rao,SME,2026-12-04T22:00:00+05:30,748.51,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10031,ACC-1017,Harsha Vardhan,SME,2026-12-04T22:40:00+05:30,1590.1,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10216,ACC-1011,Nikhil Joshi,Retail,2026-12-04T22:54:00+05:30,6883.44,CARD_ECOM,Amazon India,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10034,ACC-1016,Deepika Bansal,Retail,2026-12-04T23:23:00+05:30,1955.02,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10062,ACC-1008,Ananya Iyer,SME,2026-12-04T23:36:00+05:30,3529.21,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10183,ACC-1009,Siddharth Kulkarni,Retail,2026-12-05T10:03:00+05:30,1080.28,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10121,ACC-1018,Ritika Sen,Retail,2026-12-05T11:14:00+05:30,1379.95,UPI,Zomato Dining,5812,Restaurants,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10266,ACC-1009,Siddharth Kulkarni,Retail,2026-12-05T11:34:00+05:30,4133.49,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10037,ACC-1025,Nandini Rao,SME,2026-12-05T11:42:00+05:30,1324.33,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10072,ACC-1022,Suresh Babu,Retail,2026-12-05T13:07:00+05:30,2874.65,UPI,Zomato Dining,5812,Restaurants,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-10073,ACC-1024,Varun Tej-M,Retail,2026-12-05T13:18:00+05:30,1589.9,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10203,ACC-1004,Sneha Reddy,Retail,2026-12-05T16:59:00+05:30,1500.62,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10077,ACC-1011,Nikhil Joshi,Retail,2026-12-05T19:16:00+05:30,2521.99,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10269,ACC-1009,Siddharth Kulkarni,Retail,2026-12-05T20:26:00+05:30,1242.69,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10114,ACC-1004,Sneha Reddy,Retail,2026-12-05T21:29:00+05:30,847.63,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10265,ACC-1008,Ananya Iyer,SME,2026-12-05T21:57:00+05:30,9140.73,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10178,ACC-1018,Ritika Sen,Retail,2026-12-06T09:26:00+05:30,1578.99,UPI,Zomato Dining,5812,Restaurants,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10061,ACC-1003,Rohan Deshmukh,Retail,2026-12-06T10:38:00+05:30,317.28,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10163,ACC-1025,Nandini Rao,SME,2026-12-06T12:13:00+05:30,6539.27,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10201,ACC-1008,Ananya Iyer,SME,2026-12-06T13:35:00+05:30,1101.57,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10193,ACC-1004,Sneha Reddy,Retail,2026-12-06T14:26:00+05:30,3244.06,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10190,ACC-1025,Nandini Rao,SME,2026-12-06T16:33:00+05:30,142726.42,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10117,ACC-1015,Pranav Choudhary,Retail,2026-12-06T20:55:00+05:30,2145.22,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10084,ACC-1006,Meera Krishnan,Retail,2026-12-06T23:26:00+05:30,215.68,UPI,Apollo Pharmacy,5912,Pharmacies,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10058,ACC-1007,Karthik Varma,Retail,2026-12-07T09:37:00+05:30,3301.51,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10156,ACC-1001,Aarav Sharma,Retail,2026-12-07T10:15:00+05:30,1826.15,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10122,ACC-1005,Vikramaditya Rao,SME,2026-12-07T10:26:00+05:30,4056.4,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10261,ACC-1013,Arjun Malhotra,SME,2026-12-07T10:54:00+05:30,3602.25,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10050,ACC-1004,Sneha Reddy,Retail,2026-12-07T12:34:00+05:30,1338.83,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10165,ACC-1004,Sneha Reddy,Retail,2026-12-07T13:14:00+05:30,2027.0,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10162,ACC-1004,Sneha Reddy,Retail,2026-12-07T14:07:00+05:30,6571.35,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10097,ACC-1024,Varun Tej-M,Retail,2026-12-07T14:27:00+05:30,1047.98,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10103,ACC-1010,Divya Menon,Retail,2026-12-07T15:50:00+05:30,2771.95,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10045,ACC-1022,Suresh Babu,Retail,2026-12-07T17:08:00+05:30,906.75,UPI,Uber India,4121,Ride Hailing,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-10068,ACC-1003,Rohan Deshmukh,Retail,2026-12-07T17:16:00+05:30,621.54,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10074,ACC-1023,Pooja Hegde-K,Retail,2026-12-07T19:40:00+05:30,12866.24,CARD_ECOM,Amazon India,5399,E-Commerce,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10262,ACC-1003,Rohan Deshmukh,Retail,2026-12-07T19:40:00+05:30,1417.0,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10138,ACC-1020,Swathi Goud,Retail,2026-12-08T11:30:00+05:30,3144.78,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10065,ACC-1023,Pooja Hegde-K,Retail,2026-12-08T13:25:00+05:30,2396.74,CARD_ECOM,Amazon India,5399,E-Commerce,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10128,ACC-1008,Ananya Iyer,SME,2026-12-08T13:27:00+05:30,654.78,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10251,ACC-1004,Sneha Reddy,Retail,2026-12-08T16:01:00+05:30,1432.68,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10229,ACC-1019,Manoj Tiwari,Retail,2026-12-08T16:40:00+05:30,1441.31,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10268,ACC-1012,Lakshmi Prasad,Retail,2026-12-08T18:20:00+05:30,156.73,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10238,ACC-1025,Nandini Rao,SME,2026-12-08T18:51:00+05:30,97848.14,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10136,ACC-1002,Priya Nair,Retail,2026-12-08T19:04:00+05:30,11826.88,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10188,ACC-1001,Aarav Sharma,Retail,2026-12-08T19:53:00+05:30,2788.52,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10157,ACC-1016,Deepika Bansal,Retail,2026-12-08T20:30:00+05:30,1674.1,CARD_ECOM,BookMyShow,7832,Entertainment,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10012,ACC-1002,Priya Nair,Retail,2026-12-08T21:18:00+05:30,1688.66,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10259,ACC-1015,Pranav Choudhary,Retail,2026-12-08T22:23:00+05:30,245.32,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10118,ACC-1009,Siddharth Kulkarni,Retail,2026-12-08T22:40:00+05:30,433.95,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10202,ACC-1014,Kavya Sundaram,Retail,2026-12-08T22:58:00+05:30,584.71,UPI,Zomato Dining,5812,Restaurants,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10258,ACC-1020,Swathi Goud,Retail,2026-12-09T09:44:00+05:30,5008.68,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10095,ACC-1019,Manoj Tiwari,Retail,2026-12-09T09:45:00+05:30,1305.55,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10019,ACC-1011,Nikhil Joshi,Retail,2026-12-09T10:13:00+05:30,11466.23,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10007,ACC-1014,Kavya Sundaram,Retail,2026-12-09T11:13:00+05:30,14378.59,CARD_ECOM,Amazon India,5399,E-Commerce,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10092,ACC-1001,Aarav Sharma,Retail,2026-12-09T11:37:00+05:30,3089.48,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10204,ACC-1017,Harsha Vardhan,SME,2026-12-09T15:53:00+05:30,4618.23,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10051,ACC-1014,Kavya Sundaram,Retail,2026-12-09T16:15:00+05:30,3985.39,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10038,ACC-1018,Ritika Sen,Retail,2026-12-09T17:55:00+05:30,2887.04,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10009,ACC-1012,Lakshmi Prasad,Retail,2026-12-09T21:02:00+05:30,1547.65,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10075,ACC-1017,Harsha Vardhan,SME,2026-12-09T23:58:00+05:30,1036.87,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10179,ACC-1020,Swathi Goud,Retail,2026-12-10T09:14:00+05:30,445.39,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10120,ACC-1003,Rohan Deshmukh,Retail,2026-12-10T12:17:00+05:30,3518.19,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10233,ACC-1015,Pranav Choudhary,Retail,2026-12-10T12:24:00+05:30,3898.68,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10029,ACC-1011,Nikhil Joshi,Retail,2026-12-10T15:10:00+05:30,1588.48,UPI,Zomato Dining,5812,Restaurants,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10102,ACC-1020,Swathi Goud,Retail,2026-12-10T15:35:00+05:30,1682.84,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10277,ACC-1020,Swathi Goud,Retail,2026-12-10T16:32:00+05:30,1591.12,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10099,ACC-1004,Sneha Reddy,Retail,2026-12-10T17:19:00+05:30,6001.36,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10232,ACC-1012,Lakshmi Prasad,Retail,2026-12-10T19:27:00+05:30,1496.41,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10159,ACC-1023,Pooja Hegde-K,Retail,2026-12-10T19:37:00+05:30,1127.9,UPI,Apollo Pharmacy,5912,Pharmacies,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10167,ACC-1002,Priya Nair,Retail,2026-12-10T20:08:00+05:30,1657.63,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10059,ACC-1002,Priya Nair,Retail,2026-12-11T09:03:00+05:30,5380.92,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10044,ACC-1002,Priya Nair,Retail,2026-12-11T10:32:00+05:30,780.71,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10263,ACC-1001,Aarav Sharma,Retail,2026-12-11T12:08:00+05:30,1769.7,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10195,ACC-1015,Pranav Choudhary,Retail,2026-12-11T13:20:00+05:30,591.97,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10098,ACC-1022,Suresh Babu,Retail,2026-12-11T18:20:00+05:30,2739.67,UPI,Paradise Biryani Hitech,5812,Restaurants,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-10115,ACC-1018,Ritika Sen,Retail,2026-12-11T21:57:00+05:30,1174.35,UPI,Airtel Postpaid,4814,Telecom,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10085,ACC-1024,Varun Tej-M,Retail,2026-12-11T21:59:00+05:30,1946.9,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10211,ACC-1013,Arjun Malhotra,SME,2026-12-11T22:12:00+05:30,1179.62,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10151,ACC-1019,Manoj Tiwari,Retail,2026-12-11T22:15:00+05:30,3624.49,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10280,ACC-1008,Ananya Iyer,SME,2026-12-11T22:29:00+05:30,5344.29,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10064,ACC-1019,Manoj Tiwari,Retail,2026-12-11T23:16:00+05:30,768.73,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10014,ACC-1012,Lakshmi Prasad,Retail,2026-12-12T14:13:00+05:30,3147.72,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10210,ACC-1018,Ritika Sen,Retail,2026-12-12T14:35:00+05:30,948.65,UPI,Uber India,4121,Ride Hailing,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10226,ACC-1010,Divya Menon,Retail,2026-12-12T15:09:00+05:30,4039.86,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10192,ACC-1003,Rohan Deshmukh,Retail,2026-12-12T15:21:00+05:30,480.32,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10160,ACC-1018,Ritika Sen,Retail,2026-12-12T15:47:00+05:30,1478.3,CARD_ECOM,BookMyShow,7832,Entertainment,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10244,ACC-1018,Ritika Sen,Retail,2026-12-12T17:32:00+05:30,3527.48,UPI,Paradise Biryani Hitech,5812,Restaurants,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10011,ACC-1021,Rajeshwari Devi,SME,2026-12-12T18:12:00+05:30,1514.94,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10010,ACC-1018,Ritika Sen,Retail,2026-12-13T10:35:00+05:30,1114.88,UPI,Zomato Dining,5812,Restaurants,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10212,ACC-1008,Ananya Iyer,SME,2026-12-13T12:54:00+05:30,1607.21,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10134,ACC-1011,Nikhil Joshi,Retail,2026-12-13T13:48:00+05:30,2670.69,UPI,Apollo Pharmacy,5912,Pharmacies,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10153,ACC-1020,Swathi Goud,Retail,2026-12-13T14:01:00+05:30,1345.01,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10133,ACC-1002,Priya Nair,Retail,2026-12-13T14:13:00+05:30,2345.98,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10026,ACC-1020,Swathi Goud,Retail,2026-12-13T15:38:00+05:30,3188.56,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10142,ACC-1019,Manoj Tiwari,Retail,2026-12-13T15:45:00+05:30,1137.83,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10125,ACC-1025,Nandini Rao,SME,2026-12-13T16:00:00+05:30,1824.56,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10234,ACC-1004,Sneha Reddy,Retail,2026-12-13T18:22:00+05:30,1673.25,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10131,ACC-1018,Ritika Sen,Retail,2026-12-13T18:36:00+05:30,1519.26,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10228,ACC-1003,Rohan Deshmukh,Retail,2026-12-13T18:43:00+05:30,912.08,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10040,ACC-1023,Pooja Hegde-K,Retail,2026-12-13T19:41:00+05:30,2069.63,CARD_POS,HPCL Fuel Station,5541,Service Stations,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10101,ACC-1014,Kavya Sundaram,Retail,2026-12-13T19:47:00+05:30,1630.96,UPI,ACT Fibernet,4816,Internet Services,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10087,ACC-1023,Pooja Hegde-K,Retail,2026-12-13T22:02:00+05:30,2782.85,UPI,Zomato Dining,5812,Restaurants,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10250,ACC-1009,Siddharth Kulkarni,Retail,2026-12-13T22:40:00+05:30,1821.38,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10194,ACC-1010,Divya Menon,Retail,2026-12-13T22:48:00+05:30,1384.07,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10126,ACC-1010,Divya Menon,Retail,2026-12-13T22:57:00+05:30,14323.74,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10003,ACC-1003,Rohan Deshmukh,Retail,2026-12-14T09:01:00+05:30,720.8,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10197,ACC-1018,Ritika Sen,Retail,2026-12-14T09:12:00+05:30,689.55,UPI,Uber India,4121,Ride Hailing,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10123,ACC-1018,Ritika Sen,Retail,2026-12-14T09:13:00+05:30,1022.86,UPI,Uber India,4121,Ride Hailing,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10243,ACC-1011,Nikhil Joshi,Retail,2026-12-14T11:12:00+05:30,1990.33,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10132,ACC-1003,Rohan Deshmukh,Retail,2026-12-14T11:55:00+05:30,1322.19,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10207,ACC-1009,Siddharth Kulkarni,Retail,2026-12-14T14:59:00+05:30,9973.62,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10054,ACC-1008,Ananya Iyer,SME,2026-12-14T16:30:00+05:30,1276.36,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10173,ACC-1004,Sneha Reddy,Retail,2026-12-14T18:38:00+05:30,1971.02,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10257,ACC-1024,Varun Tej-M,Retail,2026-12-14T19:06:00+05:30,3818.14,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10187,ACC-1002,Priya Nair,Retail,2026-12-14T20:20:00+05:30,2551.7,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10076,ACC-1003,Rohan Deshmukh,Retail,2026-12-14T22:17:00+05:30,1029.86,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10113,ACC-1023,Pooja Hegde-K,Retail,2026-12-15T09:35:00+05:30,860.86,CARD_ECOM,BookMyShow,7832,Entertainment,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10217,ACC-1017,Harsha Vardhan,SME,2026-12-15T09:46:00+05:30,1104.09,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10180,ACC-1010,Divya Menon,Retail,2026-12-15T10:43:00+05:30,2749.91,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10152,ACC-1003,Rohan Deshmukh,Retail,2026-12-15T12:48:00+05:30,2380.01,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10161,ACC-1012,Lakshmi Prasad,Retail,2026-12-15T13:19:00+05:30,2884.78,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10056,ACC-1013,Arjun Malhotra,SME,2026-12-15T13:27:00+05:30,3168.41,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10169,ACC-1016,Deepika Bansal,Retail,2026-12-15T14:11:00+05:30,1163.43,UPI,Uber India,4121,Ride Hailing,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10088,ACC-1008,Ananya Iyer,SME,2026-12-15T14:19:00+05:30,2324.42,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10249,ACC-1018,Ritika Sen,Retail,2026-12-15T14:43:00+05:30,2459.58,UPI,Zomato Dining,5812,Restaurants,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10066,ACC-1021,Rajeshwari Devi,SME,2026-12-15T14:59:00+05:30,3356.34,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10109,ACC-1025,Nandini Rao,SME,2026-12-15T15:56:00+05:30,2107.81,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10104,ACC-1021,Rajeshwari Devi,SME,2026-12-15T16:28:00+05:30,10295.59,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10205,ACC-1016,Deepika Bansal,Retail,2026-12-15T17:09:00+05:30,1166.5,UPI,Apollo Pharmacy,5912,Pharmacies,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10271,ACC-1019,Manoj Tiwari,Retail,2026-12-15T17:14:00+05:30,3038.98,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10067,ACC-1003,Rohan Deshmukh,Retail,2026-12-15T18:36:00+05:30,2192.11,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10148,ACC-1021,Rajeshwari Devi,SME,2026-12-15T20:09:00+05:30,2021.78,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10139,ACC-1019,Manoj Tiwari,Retail,2026-12-15T20:16:00+05:30,2182.28,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10185,ACC-1015,Pranav Choudhary,Retail,2026-12-15T20:19:00+05:30,2314.21,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10048,ACC-1014,Kavya Sundaram,Retail,2026-12-15T22:46:00+05:30,1243.69,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10130,ACC-1006,Meera Krishnan,Retail,2026-12-15T23:08:00+05:30,1873.94,UPI,Airtel Postpaid,4814,Telecom,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10147,ACC-1014,Kavya Sundaram,Retail,2026-12-16T10:27:00+05:30,12033.33,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10024,ACC-1005,Vikramaditya Rao,SME,2026-12-16T10:48:00+05:30,446.59,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10170,ACC-1009,Siddharth Kulkarni,Retail,2026-12-16T10:52:00+05:30,683.95,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10154,ACC-1011,Nikhil Joshi,Retail,2026-12-16T12:22:00+05:30,3671.11,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10046,ACC-1019,Manoj Tiwari,Retail,2026-12-16T12:50:00+05:30,1213.86,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10150,ACC-1018,Ritika Sen,Retail,2026-12-16T16:27:00+05:30,1672.45,UPI,Airtel Postpaid,4814,Telecom,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10270,ACC-1024,Varun Tej-M,Retail,2026-12-16T16:49:00+05:30,1318.01,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10119,ACC-1025,Nandini Rao,SME,2026-12-16T19:15:00+05:30,912.92,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10198,ACC-1020,Swathi Goud,Retail,2026-12-16T19:28:00+05:30,945.59,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10245,ACC-1006,Meera Krishnan,Retail,2026-12-16T21:18:00+05:30,3338.3,CARD_POS,HPCL Fuel Station,5541,Service Stations,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10273,ACC-1001,Aarav Sharma,Retail,2026-12-16T22:25:00+05:30,1041.07,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10237,ACC-1020,Swathi Goud,Retail,2026-12-16T22:57:00+05:30,7771.91,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10060,ACC-1017,Harsha Vardhan,SME,2026-12-17T11:03:00+05:30,3676.45,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10174,ACC-1008,Ananya Iyer,SME,2026-12-17T15:28:00+05:30,181275.66,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10116,ACC-1024,Varun Tej-M,Retail,2026-12-17T15:53:00+05:30,3506.59,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10146,ACC-1012,Lakshmi Prasad,Retail,2026-12-17T19:21:00+05:30,287.32,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10196,ACC-1025,Nandini Rao,SME,2026-12-17T22:00:00+05:30,8425.82,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10033,ACC-1006,Meera Krishnan,Retail,2026-12-17T23:00:00+05:30,1577.84,CARD_ECOM,BookMyShow,7832,Entertainment,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10052,ACC-1003,Rohan Deshmukh,Retail,2026-12-18T10:03:00+05:30,831.27,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10231,ACC-1010,Divya Menon,Retail,2026-12-18T11:04:00+05:30,1308.21,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10255,ACC-1008,Ananya Iyer,SME,2026-12-18T11:24:00+05:30,2078.98,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10080,ACC-1012,Lakshmi Prasad,Retail,2026-12-18T11:27:00+05:30,764.68,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1012-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10199,ACC-1007,Karthik Varma,Retail,2026-12-18T11:59:00+05:30,1779.3,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10042,ACC-1001,Aarav Sharma,Retail,2026-12-18T12:37:00+05:30,885.28,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10264,ACC-1007,Karthik Varma,Retail,2026-12-18T12:37:00+05:30,887.06,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10005,ACC-1021,Rajeshwari Devi,SME,2026-12-18T15:14:00+05:30,4368.52,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10186,ACC-1009,Siddharth Kulkarni,Retail,2026-12-18T16:28:00+05:30,514.91,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10022,ACC-1008,Ananya Iyer,SME,2026-12-18T17:16:00+05:30,6602.35,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10057,ACC-1024,Varun Tej-M,Retail,2026-12-18T19:45:00+05:30,6390.88,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10096,ACC-1017,Harsha Vardhan,SME,2026-12-18T19:46:00+05:30,3611.83,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10070,ACC-1006,Meera Krishnan,Retail,2026-12-18T20:19:00+05:30,788.38,UPI,Uber India,4121,Ride Hailing,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10028,ACC-1004,Sneha Reddy,Retail,2026-12-18T21:17:00+05:30,1537.02,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10039,ACC-1007,Karthik Varma,Retail,2026-12-18T21:46:00+05:30,2823.08,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10027,ACC-1017,Harsha Vardhan,SME,2026-12-18T22:00:00+05:30,3112.96,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10260,ACC-1022,Suresh Babu,Retail,2026-12-18T23:41:00+05:30,5699.77,CARD_ECOM,Amazon India,5399,E-Commerce,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-10172,ACC-1005,Vikramaditya Rao,SME,2026-12-19T13:05:00+05:30,194087.72,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10175,ACC-1010,Divya Menon,Retail,2026-12-19T15:19:00+05:30,2733.34,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10023,ACC-1014,Kavya Sundaram,Retail,2026-12-19T15:23:00+05:30,1340.86,UPI,Paradise Biryani Hitech,5812,Restaurants,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10191,ACC-1009,Siddharth Kulkarni,Retail,2026-12-19T15:40:00+05:30,3738.4,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10276,ACC-1020,Swathi Goud,Retail,2026-12-19T17:45:00+05:30,1226.63,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10171,ACC-1016,Deepika Bansal,Retail,2026-12-19T19:43:00+05:30,408.15,UPI,Zomato Dining,5812,Restaurants,Mumbai,DEV-1016-A,"115.96.210.88 (Mumbai, IN)",POSTED,True
+TXN-10124,ACC-1013,Arjun Malhotra,SME,2026-12-19T20:01:00+05:30,3348.71,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10164,ACC-1009,Siddharth Kulkarni,Retail,2026-12-19T21:33:00+05:30,5475.53,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10004,ACC-1008,Ananya Iyer,SME,2026-12-20T09:35:00+05:30,757.62,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10222,ACC-1018,Ritika Sen,Retail,2026-12-20T10:15:00+05:30,1454.95,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10063,ACC-1020,Swathi Goud,Retail,2026-12-20T10:26:00+05:30,1507.89,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10275,ACC-1003,Rohan Deshmukh,Retail,2026-12-20T11:04:00+05:30,2328.78,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10032,ACC-1021,Rajeshwari Devi,SME,2026-12-20T12:09:00+05:30,1116.52,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10252,ACC-1018,Ritika Sen,Retail,2026-12-20T12:41:00+05:30,1415.65,CARD_ECOM,Amazon India,5399,E-Commerce,Kolkata,DEV-1018-A,"122.160.34.71 (Kolkata, IN)",POSTED,True
+TXN-10239,ACC-1021,Rajeshwari Devi,SME,2026-12-20T13:43:00+05:30,2152.28,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1021-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10094,ACC-1011,Nikhil Joshi,Retail,2026-12-20T17:07:00+05:30,5183.21,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10140,ACC-1006,Meera Krishnan,Retail,2026-12-20T20:45:00+05:30,747.89,UPI,Airtel Postpaid,4814,Telecom,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10155,ACC-1011,Nikhil Joshi,Retail,2026-12-20T20:56:00+05:30,1739.31,CARD_POS,HPCL Fuel Station,5541,Service Stations,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10043,ACC-1003,Rohan Deshmukh,Retail,2026-12-21T09:14:00+05:30,1504.57,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10025,ACC-1004,Sneha Reddy,Retail,2026-12-21T11:50:00+05:30,3189.97,UPI,Ratnadeep Supermarket,5411,Grocery & Supermarkets,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10143,ACC-1019,Manoj Tiwari,Retail,2026-12-21T12:06:00+05:30,6228.64,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10149,ACC-1024,Varun Tej-M,Retail,2026-12-21T13:39:00+05:30,2006.81,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10021,ACC-1013,Arjun Malhotra,SME,2026-12-21T16:09:00+05:30,1484.37,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10106,ACC-1017,Harsha Vardhan,SME,2026-12-21T18:21:00+05:30,1064.37,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10181,ACC-1009,Siddharth Kulkarni,Retail,2026-12-21T18:42:00+05:30,1803.89,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10017,ACC-1009,Siddharth Kulkarni,Retail,2026-12-21T20:35:00+05:30,1341.79,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10177,ACC-1007,Karthik Varma,Retail,2026-12-22T10:10:00+05:30,1615.54,CARD_POS,HPCL Fuel Station,5541,Service Stations,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10107,ACC-1025,Nandini Rao,SME,2026-12-22T13:14:00+05:30,2287.39,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10209,ACC-1019,Manoj Tiwari,Retail,2026-12-22T16:55:00+05:30,792.17,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10272,ACC-1002,Priya Nair,Retail,2026-12-22T17:19:00+05:30,4434.78,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10144,ACC-1010,Divya Menon,Retail,2026-12-22T18:51:00+05:30,470.8,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10015,ACC-1023,Pooja Hegde-K,Retail,2026-12-22T19:04:00+05:30,2568.76,UPI,Paradise Biryani Hitech,5812,Restaurants,Bengaluru,DEV-1023-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10129,ACC-1013,Arjun Malhotra,SME,2026-12-22T19:51:00+05:30,6361.59,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20012,ACC-1009,Siddharth Kulkarni,Retail,2026-12-22T20:18:05+05:30,29999.0,CARD_ECOM,Croma Online India,5732,Electronics Stores,Hyderabad,DEV-1009-A,"49.205.112.44 (Hyderabad, IN)",DISPUTED,True
+TXN-10247,ACC-1008,Ananya Iyer,SME,2026-12-22T20:43:00+05:30,83656.13,NEFT,Deccan Logistics LLP,4215,Courier & Freight,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10227,ACC-1014,Kavya Sundaram,Retail,2026-12-22T21:11:00+05:30,819.98,UPI,Airtel Postpaid,4814,Telecom,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10236,ACC-1001,Aarav Sharma,Retail,2026-12-22T21:47:00+05:30,1864.68,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10214,ACC-1013,Arjun Malhotra,SME,2026-12-22T21:52:00+05:30,8358.68,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1013-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10267,ACC-1006,Meera Krishnan,Retail,2026-12-22T22:01:00+05:30,638.82,UPI,Zomato Dining,5812,Restaurants,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10240,ACC-1025,Nandini Rao,SME,2026-12-22T22:08:00+05:30,1438.77,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10189,ACC-1019,Manoj Tiwari,Retail,2026-12-22T22:17:00+05:30,1344.02,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10091,ACC-1017,Harsha Vardhan,SME,2026-12-22T22:34:00+05:30,4540.01,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10220,ACC-1011,Nikhil Joshi,Retail,2026-12-22T22:34:00+05:30,1093.01,UPI,Airtel Postpaid,4814,Telecom,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-20013,ACC-1001,Aarav Sharma,Retail,2026-12-23T07:15:00+05:30,6850.0,CARD_ECOM,IndiGo Airlines HYD-BLR,4511,Airlines,Hyderabad,DEV-1001-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10111,ACC-1005,Vikramaditya Rao,SME,2026-12-23T09:57:00+05:30,1524.68,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1005-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10278,ACC-1004,Sneha Reddy,Retail,2026-12-23T10:54:00+05:30,834.0,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10100,ACC-1011,Nikhil Joshi,Retail,2026-12-23T13:35:00+05:30,2113.85,CARD_ECOM,Flipkart Retail,5399,E-Commerce,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10253,ACC-1015,Pranav Choudhary,Retail,2026-12-23T13:41:00+05:30,1936.13,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10020,ACC-1019,Manoj Tiwari,Retail,2026-12-23T14:13:00+05:30,2714.63,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10110,ACC-1007,Karthik Varma,Retail,2026-12-23T15:31:00+05:30,3996.8,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10078,ACC-1015,Pranav Choudhary,Retail,2026-12-23T15:35:00+05:30,369.82,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10219,ACC-1011,Nikhil Joshi,Retail,2026-12-23T15:41:00+05:30,703.41,UPI,Airtel Postpaid,4814,Telecom,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-20001,ACC-1003,Rohan Deshmukh,Retail,2026-12-23T16:42:10+05:30,4850.0,CARD_POS,Deccan Electronics Pvt Ltd,5732,Electronics Stores,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",DISPUTED,True
+TXN-10166,ACC-1010,Divya Menon,Retail,2026-12-23T17:08:00+05:30,734.11,UPI,Swiggy Instamart,5411,Grocery & Supermarkets,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10256,ACC-1022,Suresh Babu,Retail,2026-12-23T17:26:00+05:30,5404.64,CARD_POS,Decathlon Gachibowli,5941,Sporting Goods,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-20011,ACC-1007,Karthik Varma,Retail,2026-12-23T19:05:30+05:30,82400.0,CARD_POS,Sri Lakshmi Supermart,5411,Grocery & Supermarkets,Hyderabad,DEV-1007-A,"49.205.112.44 (Hyderabad, IN)",DISPUTED,True
+TXN-20022,ACC-1015,Pranav Choudhary,Retail,2026-12-23T21:14:05+05:30,6450.0,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20023,ACC-1015,Pranav Choudhary,Retail,2026-12-23T21:14:23+05:30,6450.0,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1015-A,"49.205.112.44 (Hyderabad, IN)",DISPUTED,True
+TXN-10224,ACC-1025,Nandini Rao,SME,2026-12-23T22:06:00+05:30,1309.57,UPI,ACT Fibernet,4816,Internet Services,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10079,ACC-1003,Rohan Deshmukh,Retail,2026-12-23T23:09:00+05:30,2368.61,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10274,ACC-1004,Sneha Reddy,Retail,2026-12-23T23:28:00+05:30,217.9,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10221,ACC-1011,Nikhil Joshi,Retail,2026-12-23T23:48:00+05:30,1340.56,UPI,ACT Fibernet,4816,Internet Services,Pune,DEV-1011-A,"103.24.66.12 (Pune, IN)",POSTED,True
+TXN-10223,ACC-1010,Divya Menon,Retail,2026-12-24T10:27:00+05:30,2742.59,UPI,Apollo Pharmacy,5912,Pharmacies,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10176,ACC-1002,Priya Nair,Retail,2026-12-24T10:48:00+05:30,869.12,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10242,ACC-1019,Manoj Tiwari,Retail,2026-12-24T11:05:00+05:30,13688.6,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1019-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20017,ACC-1008,Ananya Iyer,SME,2026-12-24T11:18:00+05:30,215000.0,NEFT,Telangana Packaging Corp,5085,Industrial Supplies,Hyderabad,DEV-1008-A,"49.205.112.44 (Hyderabad, IN)",FLAGGED,True
+TXN-20014,ACC-1001,Aarav Sharma,Retail,2026-12-24T11:20:00+05:30,54200.0,CARD_POS,Taj MG Road Bengaluru,7011,Hotels & Lodging,Bengaluru,DEV-1001-A,"106.51.78.19 (Bengaluru, IN)",FLAGGED,True
+TXN-10105,ACC-1017,Harsha Vardhan,SME,2026-12-24T11:42:00+05:30,229.88,UPI,Uber India,4121,Ride Hailing,Hyderabad,DEV-1017-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10083,ACC-1014,Kavya Sundaram,Retail,2026-12-24T11:59:00+05:30,1807.85,UPI,Airtel Postpaid,4814,Telecom,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10016,ACC-1006,Meera Krishnan,Retail,2026-12-24T12:10:00+05:30,1297.63,CARD_ECOM,BookMyShow,7832,Entertainment,Bengaluru,DEV-1006-A,"106.51.78.19 (Bengaluru, IN)",POSTED,True
+TXN-10030,ACC-1024,Varun Tej-M,Retail,2026-12-24T13:32:00+05:30,3050.18,UPI,Paradise Biryani Hitech,5812,Restaurants,Hyderabad,DEV-1024-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20008,ACC-1004,Sneha Reddy,Retail,2026-12-24T14:10:12+05:30,1420.0,CARD_POS,Third Wave Coffee Banjara Hills,5814,Cafes,Hyderabad,DEV-1004-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20009,ACC-1004,Sneha Reddy,Retail,2026-12-24T14:32:45+05:30,67900.0,CARD_POS,Andheri Luxury Gadgets,5732,Electronics Stores,Mumbai,POS-MUM-771,"115.96.210.88 (Mumbai, IN)",FLAGGED,True
+TXN-10213,ACC-1002,Priya Nair,Retail,2026-12-24T16:45:00+05:30,13743.74,CARD_ECOM,Amazon India,5399,E-Commerce,Hyderabad,DEV-1002-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10036,ACC-1003,Rohan Deshmukh,Retail,2026-12-24T16:52:00+05:30,454.18,UPI,Zomato Dining,5812,Restaurants,Hyderabad,DEV-1003-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20018,ACC-1010,Divya Menon,Retail,2026-12-24T17:44:19+05:30,35000.0,UPI,kyc.support.verify@okaxis,4829,Money Transfer,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",DISPUTED,True
+TXN-20024,ACC-1020,Swathi Goud,Retail,2026-12-24T18:30:00+05:30,112000.0,CARD_POS,Malabar Gold & Diamonds Jubilee Hills,5944,Jewelry & Watches,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",FLAGGED,True
+TXN-10127,ACC-1014,Kavya Sundaram,Retail,2026-12-24T20:34:00+05:30,1989.73,CARD_ECOM,BookMyShow,7832,Entertainment,Chennai,DEV-1014-A,"117.193.45.90 (Chennai, IN)",POSTED,True
+TXN-10086,ACC-1022,Suresh Babu,Retail,2026-12-24T21:15:00+05:30,4367.68,CARD_ECOM,Amazon India,5399,E-Commerce,Vijayawada,DEV-1022-A,"49.207.88.15 (Vijayawada, IN)",POSTED,True
+TXN-20002,ACC-1002,Priya Nair,Retail,2026-12-24T22:11:04+05:30,24000.0,UPI,fastpay.vpa01@okicici,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-20003,ACC-1002,Priya Nair,Retail,2026-12-24T22:11:51+05:30,24500.0,UPI,fastpay.vpa02@okicici,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-20004,ACC-1002,Priya Nair,Retail,2026-12-24T22:12:33+05:30,23500.0,UPI,fastpay.vpa03@ybl,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-10279,ACC-1025,Nandini Rao,SME,2026-12-24T22:13:00+05:30,1231.64,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1025-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20005,ACC-1002,Priya Nair,Retail,2026-12-24T22:13:18+05:30,25000.0,UPI,fastpay.vpa04@ybl,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-20006,ACC-1002,Priya Nair,Retail,2026-12-24T22:14:02+05:30,22500.0,UPI,fastpay.vpa01@okicici,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-20007,ACC-1002,Priya Nair,Retail,2026-12-24T22:14:49+05:30,22500.0,UPI,fastpay.vpa02@okicici,4829,Money Transfer,Hyderabad,DEV-NEW-882,"103.88.14.9 (Delhi, IN)",FLAGGED,True
+TXN-10184,ACC-1010,Divya Menon,Retail,2026-12-24T22:36:00+05:30,1796.55,UPI,Airtel Postpaid,4814,Telecom,Hyderabad,DEV-1010-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-10206,ACC-1020,Swathi Goud,Retail,2026-12-24T23:08:00+05:30,2121.26,CARD_ECOM,BookMyShow,7832,Entertainment,Hyderabad,DEV-1020-A,"49.205.112.44 (Hyderabad, IN)",POSTED,True
+TXN-20010,ACC-1005,Vikramaditya Rao,SME,2026-12-25T02:14:22+05:30,385000.0,NEFT,Apex Global Traders OPC,5099,Wholesale Trade,Unknown,DEV-UNK-991,"197.210.70.31 (Lagos, NG / VPN)",FLAGGED,True
+TXN-20019,ACC-1012,Lakshmi Prasad,Retail,2026-12-25T03:02:11+05:30,12.0,CARD_ECOM,CloudTest Intl LLC,5734,Software Services,International,DEV-UNK-410,"185.220.101.4 (Frankfurt, DE)",POSTED,True
+TXN-20020,ACC-1012,Lakshmi Prasad,Retail,2026-12-25T03:03:05+05:30,49.0,CARD_ECOM,DigitalGift EU,5734,Software Services,International,DEV-UNK-410,"185.220.101.4 (Frankfurt, DE)",POSTED,True
+TXN-20021,ACC-1012,Lakshmi Prasad,Retail,2026-12-25T03:07:40+05:30,94500.0,CARD_ECOM,EuroTech Gadgets Online,5732,Electronics Stores,International,DEV-UNK-410,"185.220.101.4 (Frankfurt, DE)",FLAGGED,True

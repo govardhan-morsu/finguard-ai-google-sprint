@@ -1,0 +1,365 @@
+{
+  "notice": "SYNTHETIC DEMO CASES - GROUND TRUTH LABELS FOR TESTING ONLY",
+  "count": 12,
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "title": "Tampered Receipt Amount Claim \u2014 Deccan Electronics",
+      "account_id": "ACC-1003",
+      "account_holder": "Rohan Deshmukh",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20001",
+      "related_txn_ids": [
+        "TXN-20001"
+      ],
+      "channel": "CARD_POS",
+      "amount_inr": 4850.0,
+      "claimed_amount_inr": 48500.0,
+      "merchant_name": "Deccan Electronics Pvt Ltd",
+      "timestamp_ist": "2026-12-23T16:42:10+05:30",
+      "customer_claim": "Customer submitted a receipt claiming \u20b948,500 was charged for a laptop accessory bundle and demands an immediate provisional credit of \u20b948,500.",
+      "evidence_files": [
+        "case001_receipt_tampered.png",
+        "case001_bank_statement.pdf"
+      ],
+      "fraud_pattern": "tampered_receipt_amount",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        82,
+        96
+      ],
+      "expected_action": "escalate_to_analyst",
+      "demo_role": "HERO_FRAUD_CASE",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-002",
+      "title": "UPI Velocity Burst \u2014 6 Mule Transfers in 4 Minutes",
+      "account_id": "ACC-1002",
+      "account_holder": "Priya Nair",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20007",
+      "related_txn_ids": [
+        "TXN-20002",
+        "TXN-20003",
+        "TXN-20004",
+        "TXN-20005",
+        "TXN-20006",
+        "TXN-20007"
+      ],
+      "channel": "UPI",
+      "amount_inr": 142000.0,
+      "claimed_amount_inr": 142000.0,
+      "merchant_name": "Multiple new VPAs (fastpay.vpa01..04)",
+      "timestamp_ist": "2026-12-24T22:14:49+05:30",
+      "customer_claim": "Automated velocity alert: 6 rapid UPI debits totaling \u20b91,42,000 in under 4 minutes from an unrecognized device in Delhi.",
+      "evidence_files": [],
+      "fraud_pattern": "velocity_burst",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        88,
+        99
+      ],
+      "expected_action": "freeze_card",
+      "demo_role": "SECONDARY_FRAUD",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-003",
+      "title": "Impossible Travel \u2014 Hyderabad to Mumbai in 22 Minutes",
+      "account_id": "ACC-1004",
+      "account_holder": "Sneha Reddy",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20009",
+      "related_txn_ids": [
+        "TXN-20008",
+        "TXN-20009"
+      ],
+      "channel": "CARD_POS",
+      "amount_inr": 67900.0,
+      "claimed_amount_inr": 67900.0,
+      "merchant_name": "Andheri Luxury Gadgets",
+      "timestamp_ist": "2026-12-24T14:32:45+05:30",
+      "customer_claim": "Cardholder bought coffee in Hyderabad Banjara Hills at 14:10 IST; physical POS swipe of \u20b967,900 occurred in Mumbai Andheri 22 minutes later (~710 km away).",
+      "evidence_files": [],
+      "fraud_pattern": "impossible_travel",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        85,
+        97
+      ],
+      "expected_action": "freeze_card",
+      "demo_role": "SECONDARY_FRAUD",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-004",
+      "title": "SME Account Takeover \u2014 2:14 AM Foreign IP High-Value NEFT",
+      "account_id": "ACC-1005",
+      "account_holder": "Vikramaditya Rao",
+      "segment": "SME",
+      "primary_txn_id": "TXN-20010",
+      "related_txn_ids": [
+        "TXN-20010"
+      ],
+      "channel": "NEFT",
+      "amount_inr": 385000.0,
+      "claimed_amount_inr": 385000.0,
+      "merchant_name": "Apex Global Traders OPC",
+      "timestamp_ist": "2026-12-25T02:14:22+05:30",
+      "customer_claim": "Automated SME treasury alert: \u20b93,85,000 NEFT to newly added beneficiary at 02:14 AM IST from unseen device DEV-UNK-991 and Lagos/VPN IP.",
+      "evidence_files": [],
+      "fraud_pattern": "new_device_high_value_ato",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        90,
+        99
+      ],
+      "expected_action": "freeze_card",
+      "demo_role": "SME_FRAUD",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-005",
+      "title": "Merchant & MCC Mismatch \u2014 Grocery Log vs Luxury Watch Receipt",
+      "account_id": "ACC-1007",
+      "account_holder": "Karthik Varma",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20011",
+      "related_txn_ids": [
+        "TXN-20011"
+      ],
+      "channel": "CARD_POS",
+      "amount_inr": 82400.0,
+      "claimed_amount_inr": 82400.0,
+      "merchant_name": "Sri Lakshmi Supermart",
+      "timestamp_ist": "2026-12-23T19:05:30+05:30",
+      "customer_claim": "Transaction posted as MCC 5411 Grocery 'Sri Lakshmi Supermart' in Hyderabad, but uploaded merchant invoice is from 'Chrono Luxe Watches' in Bengaluru.",
+      "evidence_files": [
+        "case005_receipt_merchant_mismatch.png"
+      ],
+      "fraud_pattern": "merchant_mismatch",
+      "ground_truth_label": "FRAUD_SUSPECTED_LAUNDERING",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        75,
+        92
+      ],
+      "expected_action": "escalate_to_analyst",
+      "demo_role": "MULTIMODAL_MISMATCH",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-006",
+      "title": "Friendly Fraud \u2014 Disputed E-Com Order on Trusted Home Device",
+      "account_id": "ACC-1009",
+      "account_holder": "Siddharth Kulkarni",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20012",
+      "related_txn_ids": [
+        "TXN-20012"
+      ],
+      "channel": "CARD_ECOM",
+      "amount_inr": 29999.0,
+      "claimed_amount_inr": 29999.0,
+      "merchant_name": "Croma Online India",
+      "timestamp_ist": "2026-12-22T20:18:05+05:30",
+      "customer_claim": "Cardholder claims \u20b929,999 Croma Online order is unauthorized. However, device DEV-1009-A, Hyderabad home IP, and 3DS OTP match prior verified orders.",
+      "evidence_files": [],
+      "fraud_pattern": "friendly_fraud",
+      "ground_truth_label": "FRIENDLY_FRAUD",
+      "expected_risk_band": "MEDIUM",
+      "expected_score_range": [
+        45,
+        68
+      ],
+      "expected_action": "escalate_to_analyst",
+      "demo_role": "FRIENDLY_FRAUD",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-007",
+      "title": "Legitimate Business Travel \u2014 Taj MG Road Bengaluru",
+      "account_id": "ACC-1001",
+      "account_holder": "Aarav Sharma",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20014",
+      "related_txn_ids": [
+        "TXN-20013",
+        "TXN-20014"
+      ],
+      "channel": "CARD_POS",
+      "amount_inr": 54200.0,
+      "claimed_amount_inr": 54200.0,
+      "merchant_name": "Taj MG Road Bengaluru",
+      "timestamp_ist": "2026-12-24T11:20:00+05:30",
+      "customer_claim": "Geo-rule flagged \u20b954,200 hotel charge in Bengaluru for Hyderabad resident. Account shows IndiGo HYD-BLR flight booked 28 hours earlier and matching hotel invoice.",
+      "evidence_files": [
+        "case007_hotel_receipt_legit.png"
+      ],
+      "fraud_pattern": "legitimate_false_positive",
+      "ground_truth_label": "LEGITIMATE",
+      "expected_risk_band": "LOW",
+      "expected_score_range": [
+        5,
+        25
+      ],
+      "expected_action": "auto_resolve",
+      "demo_role": "HERO_FALSE_POSITIVE",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-008",
+      "title": "Legitimate SME Vendor Settlement \u2014 Telangana Packaging Corp",
+      "account_id": "ACC-1008",
+      "account_holder": "Ananya Iyer",
+      "segment": "SME",
+      "primary_txn_id": "TXN-20017",
+      "related_txn_ids": [
+        "TXN-20015",
+        "TXN-20016",
+        "TXN-20017"
+      ],
+      "channel": "NEFT",
+      "amount_inr": 215000.0,
+      "claimed_amount_inr": 215000.0,
+      "merchant_name": "Telangana Packaging Corp",
+      "timestamp_ist": "2026-12-24T11:18:00+05:30",
+      "customer_claim": "High-value NEFT threshold (>\u20b92,00,000) triggered review. Bank statement PDF confirms identical recurring monthly settlements on the 24th from trusted device DEV-1008-A.",
+      "evidence_files": [
+        "case008_sme_statement_legit.pdf"
+      ],
+      "fraud_pattern": "legitimate_false_positive",
+      "ground_truth_label": "LEGITIMATE",
+      "expected_risk_band": "LOW",
+      "expected_score_range": [
+        5,
+        22
+      ],
+      "expected_action": "auto_resolve",
+      "demo_role": "SME_FALSE_POSITIVE",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-009",
+      "title": "UPI Collect Request Phishing Scam \u2014 Fake KYC Handle",
+      "account_id": "ACC-1010",
+      "account_holder": "Divya Menon",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20018",
+      "related_txn_ids": [
+        "TXN-20018"
+      ],
+      "channel": "UPI",
+      "amount_inr": 35000.0,
+      "claimed_amount_inr": 35000.0,
+      "merchant_name": "kyc.support.verify@okaxis",
+      "timestamp_ist": "2026-12-24T17:44:19+05:30",
+      "customer_claim": "Customer reports social-engineering UPI collect scam disguised as bank KYC verification. Uploaded UPI app screenshot shows urgent KYC threat text and UTR.",
+      "evidence_files": [
+        "case009_upi_dispute_screenshot.png"
+      ],
+      "fraud_pattern": "upi_collect_scam",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        78,
+        94
+      ],
+      "expected_action": "initiate_chargeback",
+      "demo_role": "INDIA_UPI_SHOWCASE",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-010",
+      "title": "International Card Testing Followed by \u20b994,500 Spike",
+      "account_id": "ACC-1012",
+      "account_holder": "Lakshmi Prasad",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20021",
+      "related_txn_ids": [
+        "TXN-20019",
+        "TXN-20020",
+        "TXN-20021"
+      ],
+      "channel": "CARD_ECOM",
+      "amount_inr": 94500.0,
+      "claimed_amount_inr": 94500.0,
+      "merchant_name": "EuroTech Gadgets Online",
+      "timestamp_ist": "2026-12-25T03:07:40+05:30",
+      "customer_claim": "Two small probe transactions (\u20b912, \u20b949) at 03:02 AM IST from Frankfurt IP followed 4 minutes later by \u20b994,500 electronics order on unseen device DEV-UNK-410.",
+      "evidence_files": [],
+      "fraud_pattern": "card_testing_spike",
+      "ground_truth_label": "FRAUD_CONFIRMED",
+      "expected_risk_band": "HIGH",
+      "expected_score_range": [
+        88,
+        98
+      ],
+      "expected_action": "freeze_card",
+      "demo_role": "CARD_TESTING",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-011",
+      "title": "Duplicate UPI Debit \u2014 Paradise Biryani Hitech City",
+      "account_id": "ACC-1015",
+      "account_holder": "Pranav Choudhary",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20023",
+      "related_txn_ids": [
+        "TXN-20022",
+        "TXN-20023"
+      ],
+      "channel": "UPI",
+      "amount_inr": 6450.0,
+      "claimed_amount_inr": 6450.0,
+      "merchant_name": "Paradise Biryani Hitech",
+      "timestamp_ist": "2026-12-23T21:14:23+05:30",
+      "customer_claim": "Two identical \u20b96,450 UPI payments debited 18 seconds apart due to POS network timeout. Customer requests reversal of duplicate debit.",
+      "evidence_files": [],
+      "fraud_pattern": "duplicate_billing_error",
+      "ground_truth_label": "MERCHANT_ERROR",
+      "expected_risk_band": "MEDIUM",
+      "expected_score_range": [
+        32,
+        52
+      ],
+      "expected_action": "initiate_chargeback",
+      "demo_role": "DUPLICATE_UPI",
+      "is_synthetic": true
+    },
+    {
+      "case_id": "CASE-012",
+      "title": "Legitimate Festive Purchase \u2014 Malabar Gold Jubilee Hills",
+      "account_id": "ACC-1020",
+      "account_holder": "Swathi Goud",
+      "segment": "Retail",
+      "primary_txn_id": "TXN-20024",
+      "related_txn_ids": [
+        "TXN-20024"
+      ],
+      "channel": "CARD_POS",
+      "amount_inr": 112000.0,
+      "claimed_amount_inr": 112000.0,
+      "merchant_name": "Malabar Gold & Diamonds Jubilee Hills",
+      "timestamp_ist": "2026-12-24T18:30:00+05:30",
+      "customer_claim": "High-value jewelry alert triggered (>\u20b91,00,000). Transaction occurred in cardholder's home city Hyderabad on trusted device with EMV chip + PIN verified.",
+      "evidence_files": [],
+      "fraud_pattern": "legitimate_false_positive",
+      "ground_truth_label": "LEGITIMATE",
+      "expected_risk_band": "LOW",
+      "expected_score_range": [
+        8,
+        28
+      ],
+      "expected_action": "auto_resolve",
+      "demo_role": "FALSE_POSITIVE",
+      "is_synthetic": true
+    }
+  ]
+}
