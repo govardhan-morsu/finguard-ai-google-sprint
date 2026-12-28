@@ -3,16 +3,16 @@
 ## The Golden Demo Flow (2 min 30 sec total)
 
 ### 0:00 – 0:25 | Hook & Live Proof
-- Open your **public Cloud Run URL** (`https://finguard-ai-....run.app`).
+- Open your **public Cloud Run URL** (`https://finguard-ai-gxvdltse5a-el.a.run.app`).
 - Point to the top-right badges: **`LIVE GEMINI API`** and the **actual model routing / `model_used`** (`gemini-4-hydrogen` → `gemini-helium` → `gemini-4-neon`, or honest fallback to `gemini-helium`).
 - Say: *"Banks in India face surging UPI, card, and SME disputes — and manual reviews across transaction logs, PDF statements, and receipt images cause slow fraud response and painful false positives. FinGuard AI is a live autonomous fraud-triage agent running on Cloud Run with real Gemini multimodal verification, structured JSON scoring, and human-in-the-loop function calling."*
 
 ### 0:25 – 1:15 | Demo 1: Clear Fraud — `CASE-001` (Tampered Receipt Amount)
 1. Select **`CASE-001`** (*Tampered Receipt Amount Claim — Deccan Electronics*).
 2. Show the **Multimodal Evidence Viewer**: point out the uploaded PNG receipt claiming **₹48,500** next to the PDF bank statement.
-3. Click **`Run Gemini Triage`** live (real API call, ~2–3 seconds).
+3. Click **`Run Gemini Triage`** live (real 3-stage API chain across `gemini-4-hydrogen` → `gemini-helium` → `gemini-4-neon`, ~35–60 seconds; use that window to narrate the 3-tier routing and multimodal verification, or pre-triage `CASE-001` in advance and run `CASE-007` live).
 4. Highlight what Gemini caught automatically:
-   - **Risk Gauge:** ~90+ **HIGH RISK**
+   - **Risk Gauge:** ~80+ **HIGH RISK**
    - **Evidence Finding (`TAMPERED`):** Line items sum to **₹4,850**, contradicting the patched red Grand Total of **₹48,500**, AND the PDF bank statement confirms **₹4,850** settled on `TXN-20001`.
    - **Reasoning Trace:** Step-by-step audit trail citing `RULE-EVID-01`.
 5. In the right **Autonomous Actions** panel, click **`Approve & Execute`** on `generate_case_brief()` to show **Human-in-the-Loop** execution and the instant **Auditor-Ready Case Brief** in the audit log.
@@ -22,7 +22,7 @@
 2. Say: *"Good fraud systems don't just block — they also stop annoying genuine customers."*
 3. Click **`Run Gemini Triage`** live.
 4. Highlight:
-   - **Risk Gauge:** drops to **~14 / 100 LOW RISK (Green)**.
+   - **Risk Gauge:** drops to **~10–14 / 100 LOW RISK (Green)**.
    - Gemini corroborated the Bengaluru hotel receipt PNG against the customer's **IndiGo HYD–BLR flight** booked 28 hours earlier in the account history, applied `RULE-FP-01`, and called **`auto_resolve()`**.
 
 ### 1:55 – 2:30 | Demo 3: Analyst Q&A Copilot (+ Optional India UPI Bonus)
