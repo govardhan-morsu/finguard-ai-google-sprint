@@ -28,8 +28,8 @@ import type {
   UploadCustomCasePayload,
 } from './types';
 
-const PHASE_1_INFO_MESSAGE =
-  'Gemini AI triage engine will be activated in Phase 2 — you can inspect all 12 cases, multimodal evidence, ledger history, and custom uploads now.';
+const TRIAGE_501_MESSAGE =
+  'Gemini AI triage endpoint is not currently enabled on this server (HTTP 501). You can still inspect cases, evidence, ledger history, and custom uploads.';
 
 export default function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -61,6 +61,7 @@ export default function App() {
 
   const loadCaseDetail = useCallback(async (caseId: string) => {
     setDetailLoading(true);
+    setLoadError(null);
     setTriageInfoBanner(null);
     setTriageError(null);
     setActionInfoBanner(null);
@@ -146,7 +147,7 @@ export default function App() {
       setRightTab('actions');
     } catch (err) {
       if (err instanceof ApiError && err.isNotImplemented) {
-        setTriageInfoBanner(PHASE_1_INFO_MESSAGE);
+        setTriageInfoBanner(TRIAGE_501_MESSAGE);
       } else {
         setTriageError(
           err instanceof Error ? err.message : 'Unexpected error while running Gemini triage.',
@@ -180,7 +181,7 @@ export default function App() {
     } catch (err) {
       if (err instanceof ApiError && err.isNotImplemented) {
         setActionInfoBanner(
-          'HITL action approvals will be enabled in Phase 2 alongside live Gemini tool execution.',
+          'HITL action approvals endpoint is not currently enabled on this server (HTTP 501).',
         );
       } else {
         setActionError(err instanceof Error ? err.message : 'Unable to submit decision.');
@@ -226,7 +227,7 @@ export default function App() {
         role: 'info',
         text:
           err instanceof ApiError && err.isNotImplemented
-            ? 'Grounded Gemini Q&A Copilot will be activated in Phase 2. Once live, it answers questions citing exact INR amounts, TXN IDs, evidence findings, and RULE-* policy IDs.'
+            ? 'Grounded Gemini Q&A Copilot endpoint is not currently enabled on this server (HTTP 501).'
             : err instanceof Error
               ? err.message
               : 'Unable to reach Q&A copilot right now.',

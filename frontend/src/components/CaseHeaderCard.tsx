@@ -186,12 +186,12 @@ export function CaseHeaderCard({
         </div>
       )}
 
-      {/* Calm Phase 1 / HTTP 501 informational banner */}
+      {/* Calm HTTP 501 informational banner */}
       {triageInfoBanner && !triageLoading && (
         <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50/80 px-3.5 py-3 text-xs text-sky-900">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
           <div>
-            <p className="font-semibold text-sky-950">AI Triage Engine Pending Phase 2 Activation</p>
+            <p className="font-semibold text-sky-950">AI Triage Endpoint Unavailable</p>
             <p className="mt-0.5 leading-relaxed text-sky-800">{triageInfoBanner}</p>
           </div>
         </div>

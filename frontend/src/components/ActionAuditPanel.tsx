@@ -57,7 +57,7 @@ export function ActionAuditPanel({
 
   return (
     <div className="space-y-5">
-      {/* Phase 1 / HTTP 501 calm info banner */}
+      {/* HTTP 501 calm info banner */}
       {actionInfoBanner && (
         <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50/80 p-3 text-xs text-sky-900">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
@@ -97,8 +97,13 @@ export function ActionAuditPanel({
           <div className="space-y-3">
             {proposedActions.map((action) => {
               const meta = getToolDisplayMeta(action.tool_name);
-              const isPending = action.status === 'pending_approval';
-              const isAutoCleared = action.status === 'auto_executed';
+              const isHighImpactTool =
+                action.tool_name === 'freeze_card' || action.tool_name === 'initiate_chargeback';
+              // Critical HITL guard: never treat freeze_card or initiate_chargeback as auto-executed
+              const isPending =
+                action.status === 'pending_approval' ||
+                (isHighImpactTool && action.status === 'auto_executed');
+              const isAutoCleared = !isHighImpactTool && action.status === 'auto_executed';
               const isApproved = action.status === 'approved';
               const isRejected = action.status === 'rejected';
               const isBusy = actionLoadingId === action.action_id;
@@ -146,8 +151,14 @@ export function ActionAuditPanel({
                     )}
 
                     {isPending && (
-                      <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
-                        Approval Required
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                          isHighImpactTool
+                            ? 'border-rose-200 bg-rose-50 text-rose-700'
+                            : 'border-amber-200 bg-amber-50 text-amber-800'
+                        }`}
+                      >
+                        {isHighImpactTool ? 'Human Approval Mandatory' : 'Approval Required'}
                       </span>
                     )}
                   </div>

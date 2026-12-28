@@ -171,6 +171,16 @@ export function RiskAssessmentPanel({ triage }: RiskAssessmentPanelProps) {
               Neon &rarr; Helium fallback active
             </span>
           )}
+          {!fallbackTriggered && models_used?.escalated_to_orchestrator === true && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+              Escalated to Neon Orchestrator
+            </span>
+          )}
+          {!fallbackTriggered && models_used?.escalated_to_orchestrator === false && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+              Resolved on Helium (no escalation)
+            </span>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
