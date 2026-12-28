@@ -9,6 +9,8 @@ export type ToolName =
   | 'generate_case_brief';
 export type ActionStatus = 'pending_approval' | 'auto_executed' | 'approved' | 'rejected';
 export type ApprovalDecision = 'approve' | 'reject';
+export type DataScope = 'all' | 'custom' | 'baseline';
+export type WorkspaceView = 'triage' | 'studio';
 
 export interface ModelRouting {
   fast: string;
@@ -18,12 +20,81 @@ export interface ModelRouting {
 
 export interface HealthResponse {
   status: string;
+  version?: string;
   mock_mode: boolean;
   has_gemini_api_key: boolean;
+  db_backend?: string;
+  gcs_bucket_configured?: boolean;
   model_routing: ModelRouting;
   cases_loaded: number;
   evidence_files_loaded: number;
   transactions_loaded: number;
+}
+
+export interface PrivacyPolicySection {
+  heading: string;
+  body: string;
+}
+
+export interface PrivacyPolicyResponse {
+  version: string;
+  effective_date: string;
+  title: string;
+  summary_points: string[];
+  sections: PrivacyPolicySection[];
+  consent_checkbox_label: string;
+}
+
+export interface UserProfile {
+  user_id: string;
+  email: string;
+  display_name: string;
+  organization?: string;
+  is_demo?: boolean;
+  privacy_consent_accepted: boolean;
+  privacy_policy_version: string;
+  privacy_consented_at_ist?: string;
+  created_at_ist?: string;
+}
+
+export interface WorkspaceStats {
+  baseline_cases: number;
+  custom_cases: number;
+  baseline_transactions: number;
+  custom_transactions: number;
+  baseline_evidences: number;
+  custom_evidences: number;
+}
+
+export interface AuthTokenResponse {
+  access_token: string;
+  token_type: string;
+  user: UserProfile;
+}
+
+export interface AuthMeResponse {
+  user: UserProfile;
+  workspace_stats: WorkspaceStats;
+}
+
+export interface SignupPayload {
+  email: string;
+  password: string;
+  display_name: string;
+  organization?: string;
+  privacy_consent_accepted: boolean;
+  privacy_policy_version: string;
+}
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface DemoSessionPayload {
+  display_name?: string;
+  privacy_consent_accepted: boolean;
+  privacy_policy_version: string;
 }
 
 export interface Transaction {
@@ -42,6 +113,70 @@ export interface Transaction {
   ip_geo?: string;
   status?: string;
   is_synthetic?: boolean;
+  is_custom?: boolean;
+}
+
+export interface TransactionCreatePayload {
+  txn_id?: string;
+  account_id: string;
+  account_holder: string;
+  segment: string;
+  timestamp_ist?: string;
+  amount_inr: number;
+  channel: string;
+  merchant_name: string;
+  mcc?: string;
+  mcc_category?: string;
+  city?: string;
+  device_id?: string;
+  ip_geo?: string;
+  status?: string;
+}
+
+export interface TransactionListResponse {
+  count: number;
+  total_matching: number;
+  transactions: Transaction[];
+}
+
+export interface TransactionUploadResponse {
+  imported_count: number;
+  skipped_count: number;
+  errors: string[];
+  transactions: Transaction[];
+}
+
+export interface EvidenceItem {
+  evidence_id: string;
+  filename: string;
+  original_name: string;
+  mime_type: string;
+  size_bytes: number;
+  sha256: string;
+  doc_type: string;
+  notes: string;
+  uploaded_at_ist: string;
+  url: string;
+  is_custom: boolean;
+}
+
+export interface EvidenceListResponse {
+  count: number;
+  evidences: EvidenceItem[];
+}
+
+export interface EvidenceUploadResponse {
+  uploaded_count: number;
+  evidences: EvidenceItem[];
+}
+
+export interface CreateDisputePayload {
+  title: string;
+  primary_txn_id: string;
+  related_txn_ids: string[];
+  claimed_amount_inr?: number;
+  customer_claim: string;
+  evidence_filenames: string[];
 }
 
 export interface CaseSummary {
@@ -129,6 +264,7 @@ export interface ModelsUsed {
   actions?: string;
   fallback_triggered?: boolean;
   fallback_reason?: string | null;
+  escalated_to_orchestrator?: boolean;
   [key: string]: unknown;
 }
 
@@ -143,12 +279,23 @@ export interface TriageResponse {
   latency_ms: Record<string, number>;
 }
 
+export interface QAMessage {
+  id: string;
+  role: 'user' | 'assistant' | 'info';
+  text: string;
+  model_used?: string;
+  latency_ms?: number;
+  timestamp: string;
+  timestamp_ist?: string;
+}
+
 export interface CaseDetail extends CaseSummary {
   primary_transaction: Transaction | null;
   related_transactions: Transaction[];
   recent_account_transactions: Transaction[];
   latest_triage: TriageResponse | null;
   audit_log: AuditEntry[];
+  qa_history?: QAMessage[];
 }
 
 export interface CaseListResponse {
@@ -168,15 +315,6 @@ export interface QAResponse {
   answer: string;
   model_used: string;
   latency_ms: number;
-}
-
-export interface QAMessage {
-  id: string;
-  role: 'user' | 'assistant' | 'info';
-  text: string;
-  model_used?: string;
-  latency_ms?: number;
-  timestamp: string;
 }
 
 export interface UploadCustomCasePayload {

@@ -9,7 +9,7 @@ interface UploadCaseModalProps {
 }
 
 const ALLOWED_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.pdf'];
-const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -50,7 +50,7 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
     const lower = candidate.name.toLowerCase();
     const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
     if (!hasValidExt) {
-      setError('Unsupported file format. Please upload a PNG, JPG, JPEG, or PDF file.');
+      setError('Unsupported file format. Upload a PNG, JPG, JPEG, or PDF file.');
       return;
     }
     if (candidate.size === 0) {
@@ -96,7 +96,7 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
 
     const parsedAmount = Number(amountInr);
     if (!title.trim() || !accountHolder.trim() || !merchantName.trim() || !customerClaim.trim()) {
-      setError('Please complete all required fields.');
+      setError('Complete all required fields.');
       return;
     }
     if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
@@ -141,94 +141,90 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
       aria-modal="true"
       aria-labelledby="upload-case-title"
       onClick={handleClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#E4E4E7] bg-white shadow-2xl"
       >
-        {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E4E4E7] px-5 py-4">
           <div>
-            <h2 id="upload-case-title" className="text-base font-bold text-slate-900">
-              Upload Custom Dispute Case
+            <h2 id="upload-case-title" className="text-base font-bold text-[#18181B]">
+              Quick custom dispute upload
             </h2>
-            <p className="text-xs text-slate-500">
-              Create a synthetic test dispute with an optional receipt image or PDF bank statement.
+            <p className="text-xs text-[#52525B]">
+              Create a single synthetic dispute transaction and attach an optional evidence file.
             </p>
           </div>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close modal"
-            className="cursor-pointer rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="fg-interactive cursor-pointer rounded-lg p-1.5 text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#18181B]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="fg-scroll flex-1 space-y-4 overflow-y-auto p-5">
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-[#BE123C]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Case Title <span className="text-rose-500">*</span>
-            </label>
+            <label className="mb-1 block text-xs font-medium text-[#18181B]">Case title *</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Altered Restaurant Bill Dispute — Jubilee Hills"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+              placeholder="Altered restaurant bill dispute - Jubilee Hills"
+              className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Account Holder Name <span className="text-rose-500">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Account holder name *
               </label>
               <input
                 type="text"
                 required
                 value={accountHolder}
                 onChange={(e) => setAccountHolder(e.target.value)}
-                placeholder="e.g., Meera Krishnan"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                placeholder="Meera Krishnan"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Merchant / Payee Name <span className="text-rose-500">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Merchant / payee name *
               </label>
               <input
                 type="text"
                 required
                 value={merchantName}
                 onChange={(e) => setMerchantName(e.target.value)}
-                placeholder="e.g., Deccan Bistro Pvt Ltd"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                placeholder="Deccan Bistro Pvt Ltd"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Customer Segment
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Customer segment
               </label>
               <select
                 value={segment}
                 onChange={(e) => setSegment(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
               >
                 <option value="Retail">Retail</option>
                 <option value="SME">SME</option>
@@ -236,13 +232,13 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Payment Channel
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Payment channel
               </label>
               <select
                 value={channel}
                 onChange={(e) => setChannel(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
               >
                 <option value="CARD_POS">Card POS</option>
                 <option value="CARD_ECOM">Card E-com</option>
@@ -254,8 +250,8 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Bank Ledger Amount (₹) <span className="text-rose-500">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Bank ledger amount (INR) *
               </label>
               <input
                 type="number"
@@ -264,15 +260,14 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
                 step="0.01"
                 value={amountInr}
                 onChange={(e) => setAmountInr(e.target.value)}
-                placeholder="e.g., 4850"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                placeholder="4850"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 font-mono text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Customer Claimed Amount (₹){' '}
-                <span className="font-normal text-slate-400">(optional)</span>
+              <label className="mb-1 block text-xs font-medium text-[#18181B]">
+                Customer claimed amount (INR, optional)
               </label>
               <input
                 type="number"
@@ -281,41 +276,39 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
                 value={claimedAmountInr}
                 onChange={(e) => setClaimedAmountInr(e.target.value)}
                 placeholder="Defaults to ledger amount"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 font-mono text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Customer Claim / Dispute Summary <span className="text-rose-500">*</span>
+            <label className="mb-1 block text-xs font-medium text-[#18181B]">
+              Customer claim narrative *
             </label>
             <textarea
               required
               rows={3}
               value={customerClaim}
               onChange={(e) => setCustomerClaim(e.target.value)}
-              placeholder="Describe the customer dispute, merchant invoice discrepancy, or alert context…"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100"
+              placeholder="Describe the customer dispute, merchant invoice discrepancy, or alert context..."
+              className="fg-interactive w-full rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
             />
           </div>
 
-          {/* Drag-and-drop file upload */}
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Evidence Attachment{' '}
-              <span className="font-normal text-slate-400">
-                (.png, .jpg, .jpeg, .pdf — max 10 MB)
-              </span>
+            <label className="mb-1 block text-xs font-medium text-[#18181B]">
+              Evidence attachment (.png, .jpg, .jpeg, .pdf - max 10 MB)
             </label>
 
             {file ? (
-              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/60 px-3.5 py-3">
+              <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/60 px-3.5 py-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <FileCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+                  <FileCheck className="h-5 w-5 shrink-0 text-[#15803D]" />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-800">{file.name}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="truncate font-mono text-xs font-semibold text-[#18181B]">
+                      {file.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#52525B]">
                       {(file.size / 1024).toFixed(1)} KB
                     </p>
                   </div>
@@ -327,7 +320,7 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
                     if (fileInputRef.current) fileInputRef.current.value = '';
                   }}
                   aria-label="Remove file"
-                  className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                  className="fg-interactive cursor-pointer rounded-lg p-1.5 text-[#52525B] hover:bg-rose-50 hover:text-[#BE123C]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -341,17 +334,17 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
                 onDragLeave={() => setDragActive(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-6 text-center transition ${
+                className={`fg-interactive flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-6 text-center ${
                   dragActive
-                    ? 'border-indigo-500 bg-indigo-50/60'
-                    : 'border-slate-200 bg-slate-50/70 hover:border-indigo-300 hover:bg-slate-50'
+                    ? 'border-[#0F766E] bg-[#F0FDFA]'
+                    : 'border-[#D4D4D8] bg-[#FAFAFA] hover:border-[#0F766E] hover:bg-white'
                 }`}
               >
-                <UploadCloud className="h-7 w-7 text-indigo-500" />
-                <p className="mt-2 text-xs font-semibold text-slate-700">
-                  Drag &amp; drop a receipt or bank statement, or click to browse
+                <UploadCloud className="h-6 w-6 text-[#0F766E]" />
+                <p className="mt-2 text-xs font-semibold text-[#18181B]">
+                  Drop a receipt or bank statement here, or click to browse
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[11px] text-[#52525B]">
                   Supports PNG, JPG, JPEG, and PDF up to 10 MB
                 </p>
                 <input
@@ -365,23 +358,22 @@ export function UploadCaseModal({ open, onClose, onSubmit }: UploadCaseModalProp
             )}
           </div>
 
-          {/* Footer actions */}
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[#E4E4E7] pt-4">
             <button
               type="button"
               disabled={submitting}
               onClick={handleClose}
-              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="fg-interactive cursor-pointer rounded-lg border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] hover:bg-[#F4F4F5]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="fg-interactive fg-btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              <span>{submitting ? 'Creating Case…' : 'Create & Open Case'}</span>
+              <span>{submitting ? 'Creating case...' : 'Create & Open Case'}</span>
             </button>
           </div>
         </form>

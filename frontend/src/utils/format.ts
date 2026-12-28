@@ -26,7 +26,7 @@ export function hasAmountDiscrepancy(amountInr: number, claimedAmountInr: number
 }
 
 export function formatISTTimestamp(isoString: string | null | undefined, compact = false): string {
-  if (!isoString) return '—';
+  if (!isoString) return 'N/A';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) {
     return isoString;
@@ -83,16 +83,16 @@ export function getChannelBadgeClasses(channel: string): string {
   const normalized = (channel || '').toUpperCase();
   switch (normalized) {
     case 'UPI':
-      return 'bg-violet-50 text-violet-700 border-violet-200';
+      return 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]';
     case 'NEFT':
     case 'RTGS':
     case 'IMPS':
-      return 'bg-sky-50 text-sky-700 border-sky-200';
+      return 'bg-[#F4F4F5] text-[#18181B] border-[#D4D4D8]';
     case 'CARD_ECOM':
-      return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      return 'bg-[#F4F4F5] text-[#3F3F46] border-[#E4E4E7]';
     case 'CARD_POS':
     default:
-      return 'bg-slate-100 text-slate-700 border-slate-200';
+      return 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7]';
   }
 }
 
@@ -106,35 +106,35 @@ export function getRiskBandMeta(band: RiskBand | null | undefined): {
   switch (band) {
     case 'HIGH':
       return {
-        label: 'High Risk',
-        verdict: 'High Risk — Immediate Analyst Action Required',
-        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-        accentColor: '#e11d48',
-        bgSoftClass: 'bg-rose-50/70 border-rose-200',
+        label: 'High risk',
+        verdict: 'High risk: immediate analyst action required',
+        badgeClass: 'bg-rose-50 text-[#BE123C] border-rose-200',
+        accentColor: '#BE123C',
+        bgSoftClass: 'bg-rose-50/50 border-rose-200',
       };
     case 'MEDIUM':
       return {
-        label: 'Medium Risk',
-        verdict: 'Medium Risk — Analyst Verification Recommended',
-        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-        accentColor: '#d97706',
-        bgSoftClass: 'bg-amber-50/70 border-amber-200',
+        label: 'Medium risk',
+        verdict: 'Medium risk: analyst verification recommended',
+        badgeClass: 'bg-amber-50 text-[#B45309] border-amber-200',
+        accentColor: '#B45309',
+        bgSoftClass: 'bg-amber-50/50 border-amber-200',
       };
     case 'LOW':
       return {
-        label: 'Low Risk',
-        verdict: 'Low Risk — Likely Legitimate Activity',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        accentColor: '#059669',
-        bgSoftClass: 'bg-emerald-50/70 border-emerald-200',
+        label: 'Low risk',
+        verdict: 'Low risk: verified legitimate activity',
+        badgeClass: 'bg-emerald-50 text-[#15803D] border-emerald-200',
+        accentColor: '#15803D',
+        bgSoftClass: 'bg-emerald-50/50 border-emerald-200',
       };
     default:
       return {
-        label: 'Pending Triage',
-        verdict: 'Awaiting Gemini AI Triage',
-        badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
-        accentColor: '#64748b',
-        bgSoftClass: 'bg-slate-50 border-slate-200',
+        label: 'Pending triage',
+        verdict: 'Awaiting Gemini AI triage',
+        badgeClass: 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7]',
+        accentColor: '#71717A',
+        bgSoftClass: 'bg-[#FAFAFA] border-[#E4E4E7]',
       };
   }
 }
@@ -148,36 +148,36 @@ export function getToolDisplayMeta(toolName: ToolName | string): {
   switch (toolName) {
     case 'freeze_card':
       return {
-        title: 'Freeze Card / Block Outbound',
-        shortLabel: 'Freeze Card',
-        description: 'Temporarily block card or outbound transfers to stop further loss.',
+        title: 'Freeze card / block outbound',
+        shortLabel: 'Freeze card',
+        description: 'Temporarily block card or outbound transfers to prevent further loss.',
         tone: 'danger',
       };
     case 'initiate_chargeback':
       return {
-        title: 'Initiate Chargeback / UPI Reversal',
-        shortLabel: 'Chargeback / Reversal',
+        title: 'Initiate chargeback / UPI reversal',
+        shortLabel: 'Chargeback / reversal',
         description: 'Raise a formal dispute recovery request with the acquiring bank or NPCI.',
         tone: 'warning',
       };
     case 'auto_resolve':
       return {
-        title: 'Clear as False Positive',
-        shortLabel: 'Clear False Positive',
-        description: 'Close the alert as legitimate activity with no customer disruption.',
+        title: 'Clear as false positive',
+        shortLabel: 'Clear false positive',
+        description: 'Close the alert as legitimate activity with zero customer disruption.',
         tone: 'success',
       };
     case 'escalate_to_analyst':
       return {
-        title: 'Escalate to Senior Analyst',
-        shortLabel: 'Escalate Case',
-        description: 'Assign to specialist fraud ops for manual investigation and verification.',
+        title: 'Escalate to senior analyst',
+        shortLabel: 'Escalate case',
+        description: 'Assign to specialist fraud operations for manual investigation.',
         tone: 'warning',
       };
     case 'generate_case_brief':
       return {
-        title: 'Generate Auditor Case Brief',
-        shortLabel: 'Auditor Brief',
+        title: 'Generate auditor case brief',
+        shortLabel: 'Auditor brief',
         description: 'Compile an IST-stamped compliance brief citing ledger TXNs and policy rules.',
         tone: 'info',
       };
@@ -199,34 +199,34 @@ export function getEvidenceStatusMeta(status: EvidenceStatus): {
   switch (status) {
     case 'MATCH':
       return {
-        label: 'Verified Match',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        label: 'Verified match',
+        badgeClass: 'bg-emerald-50 text-[#15803D] border-emerald-200',
         cardBorderClass: 'border-emerald-200 bg-emerald-50/30',
       };
     case 'TAMPERED':
       return {
-        label: 'Tampered Document',
-        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+        label: 'Tampered document',
+        badgeClass: 'bg-rose-50 text-[#BE123C] border-rose-200',
         cardBorderClass: 'border-rose-200 bg-rose-50/40',
       };
     case 'PHISHING_INDICATOR':
       return {
-        label: 'Phishing / Scam Signal',
-        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+        label: 'Phishing / scam signal',
+        badgeClass: 'bg-rose-50 text-[#BE123C] border-rose-200',
         cardBorderClass: 'border-rose-200 bg-rose-50/40',
       };
     case 'MISMATCH':
     default:
       return {
-        label: 'Ledger Mismatch',
-        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        label: 'Ledger mismatch',
+        badgeClass: 'bg-amber-50 text-[#B45309] border-amber-200',
         cardBorderClass: 'border-amber-200 bg-amber-50/40',
       };
   }
 }
 
 export function formatModelShortName(modelId: string | null | undefined): string {
-  if (!modelId) return '—';
+  if (!modelId) return 'N/A';
   const lower = modelId.toLowerCase();
   if (lower.includes('hydrogen')) return 'Hydrogen';
   if (lower.includes('helium')) return 'Helium';
@@ -235,9 +235,16 @@ export function formatModelShortName(modelId: string | null | undefined): string
 }
 
 export function formatLatency(ms: number | null | undefined): string {
-  if (ms === null || ms === undefined || Number.isNaN(ms)) return '—';
+  if (ms === null || ms === undefined || Number.isNaN(ms)) return 'N/A';
   if (ms < 1000) return `${Math.round(ms)} ms`;
   return `${(ms / 1000).toFixed(1)}s`;
+}
+
+export function formatFileSize(bytes: number | null | undefined): string {
+  if (!bytes || Number.isNaN(bytes)) return '0 KB';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 export function isPdfFilename(filename: string): boolean {

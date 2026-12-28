@@ -23,34 +23,34 @@ export function TransactionHistoryTable({
   const relatedSet = new Set(relatedTxnIds);
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+    <section className="rounded-xl border border-[#E4E4E7] bg-white p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-indigo-600" />
-          <h3 className="text-sm font-semibold text-slate-900">Recent Account Ledger History</h3>
+          <History className="h-4 w-4 text-[#0F766E]" />
+          <h3 className="text-sm font-semibold text-[#18181B]">Recent account ledger history</h3>
         </div>
-        <span className="text-xs text-slate-500">
-          Account <span className="font-mono font-semibold text-slate-700">{accountId}</span>{' '}
-          &middot; Last {transactions.length} transactions
+        <span className="text-xs text-[#52525B]">
+          Account <span className="font-mono font-semibold text-[#18181B]">{accountId}</span> ·{' '}
+          <span className="font-mono">{transactions.length}</span> rows
         </span>
       </div>
 
       {transactions.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">
+        <div className="rounded-lg border border-dashed border-[#E4E4E7] bg-[#FAFAFA] px-4 py-6 text-center text-xs text-[#52525B]">
           No historical transactions found for this account.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full divide-y divide-slate-200 text-left text-xs">
-            <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+        <div className="overflow-x-auto rounded-lg border border-[#E4E4E7]">
+          <table className="w-full divide-y divide-[#E4E4E7] text-left text-xs">
+            <thead className="bg-[#F4F4F5] text-[#52525B]">
               <tr>
-                <th className="px-3 py-2.5">Date &amp; Time</th>
-                <th className="px-3 py-2.5">Merchant &amp; Channel</th>
-                <th className="px-3 py-2.5">City &amp; Device</th>
-                <th className="px-3 py-2.5 text-right">Amount</th>
+                <th className="px-3 py-2.5 font-medium">Date &amp; TXN ID</th>
+                <th className="px-3 py-2.5 font-medium">Merchant &amp; channel</th>
+                <th className="px-3 py-2.5 font-medium">City &amp; device</th>
+                <th className="px-3 py-2.5 text-right font-medium">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-[#E4E4E7] bg-white">
               {transactions.map((txn) => {
                 const isPrimary = primaryTxnId && txn.txn_id === primaryTxnId;
                 const isRelated = !isPrimary && relatedSet.has(txn.txn_id);
@@ -61,76 +61,79 @@ export function TransactionHistoryTable({
                     key={txn.txn_id}
                     className={
                       isPrimary
-                        ? 'bg-rose-50/60'
+                        ? 'bg-rose-50/50'
                         : isRelated
-                          ? 'bg-amber-50/50'
-                          : 'hover:bg-slate-50/70'
+                          ? 'bg-amber-50/40'
+                          : 'hover:bg-[#FAFAFA]'
                     }
                   >
-                    {/* Date & Time + TXN ID + Disputed/Related tag */}
                     <td className="whitespace-nowrap px-3 py-2.5 align-top">
-                      <div className="font-medium text-slate-800">
+                      <div className="font-mono font-medium text-[#18181B]">
                         {formatISTTimestamp(txn.timestamp_ist, true).replace(' IST', '')}
                       </div>
                       <div className="mt-0.5 flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] text-slate-400">{txn.txn_id}</span>
+                        <span className="font-mono text-[11px] text-[#71717A]">{txn.txn_id}</span>
                         {isPrimary && (
-                          <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">
+                          <span className="rounded border border-rose-200 bg-rose-50 px-1.5 py-0.2 text-[10px] font-semibold text-[#BE123C]">
                             Disputed
                           </span>
                         )}
                         {isRelated && (
-                          <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.2 text-[10px] font-semibold text-[#B45309]">
                             Related
+                          </span>
+                        )}
+                        {txn.is_custom && (
+                          <span className="rounded border border-[#99F6E4] bg-[#F0FDFA] px-1.5 py-0.2 text-[10px] font-semibold text-[#0F766E]">
+                            Custom
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* Merchant + Channel/MCC subtext */}
                     <td className="px-3 py-2.5 align-top">
-                      <div className="font-semibold leading-snug text-slate-900">
+                      <div className="font-semibold leading-snug text-[#18181B]">
                         {txn.merchant_name}
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`rounded border px-1.5 py-0.2 text-[10px] font-semibold ${getChannelBadgeClasses(
+                          className={`rounded border px-1.5 py-0.2 text-[10px] font-medium ${getChannelBadgeClasses(
                             txn.channel,
                           )}`}
                         >
                           {formatChannelLabel(txn.channel)}
                         </span>
                         {txn.mcc_category && (
-                          <span className="text-[11px] text-slate-500">
+                          <span className="text-[11px] text-[#52525B]">
                             {txn.mcc_category}
-                            {txn.mcc ? ` · ${txn.mcc}` : ''}
+                            {txn.mcc ? (
+                              <span className="font-mono"> · {txn.mcc}</span>
+                            ) : null}
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* City + Device ID */}
                     <td className="whitespace-nowrap px-3 py-2.5 align-top">
-                      <div className="inline-flex items-center gap-1 text-slate-700">
-                        <MapPin className="h-3 w-3 shrink-0 text-slate-400" />
-                        <span>{txn.city || '—'}</span>
+                      <div className="inline-flex items-center gap-1 text-[#18181B]">
+                        <MapPin className="h-3 w-3 shrink-0 text-[#71717A]" />
+                        <span>{txn.city || 'N/A'}</span>
                       </div>
                       <div className="mt-0.5">
                         <span
-                          className={`inline-flex items-center gap-1 font-mono text-[10px] ${
+                          className={`inline-flex items-center gap-1 font-mono text-[11px] ${
                             isUnknownDevice
-                              ? 'rounded bg-rose-100 px-1.5 py-0.5 font-semibold text-rose-700'
-                              : 'text-slate-500'
+                              ? 'rounded border border-rose-200 bg-rose-50 px-1.5 py-0.2 font-semibold text-[#BE123C]'
+                              : 'text-[#71717A]'
                           }`}
                         >
                           <Smartphone className="h-3 w-3 shrink-0" />
-                          {txn.device_id || '—'}
+                          {txn.device_id || 'N/A'}
                         </span>
                       </div>
                     </td>
 
-                    {/* Right-aligned Amount — always visible without horizontal scrolling */}
-                    <td className="whitespace-nowrap px-3 py-2.5 text-right align-top font-bold tabular-nums text-slate-900">
+                    <td className="whitespace-nowrap px-3 py-2.5 text-right align-top font-mono font-semibold text-[#18181B]">
                       {formatINR(txn.amount_inr)}
                     </td>
                   </tr>
