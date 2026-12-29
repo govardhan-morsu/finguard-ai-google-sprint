@@ -2,8 +2,8 @@
 
 **Institutional 3-Tier Multimodal Fraud-Triage, Data & Evidence Studio, and Risk-Modeling Platform for Indian Banking & Fintech Operations**
 
-- **Live Demo v2.0 (3-Tier Firestore + GCS, Primary):** [https://finguard-ai-v2-872285239109.asia-south1.run.app](https://finguard-ai-v2-872285239109.asia-south1.run.app)
-- **Live Health Check v2.0:** [https://finguard-ai-v2-872285239109.asia-south1.run.app/health](https://finguard-ai-v2-872285239109.asia-south1.run.app/health)
+- **Live Demo v2.0 (3-Tier Firestore + GCS, Primary):** [https://finguard-ai-v2-931195807477.asia-south1.run.app](https://finguard-ai-v2-931195807477.asia-south1.run.app)
+- **Live Health Check v2.0:** [https://finguard-ai-v2-931195807477.asia-south1.run.app/health](https://finguard-ai-v2-931195807477.asia-south1.run.app/health)
 - **Live Backup v1.0.0 (Untouched Baseline):** [https://finguard-ai-gxvdltse5a-el.a.run.app](https://finguard-ai-gxvdltse5a-el.a.run.app) (Git tag `v1.0.0`, branch `release/v1.0.0`)
 - **Source Code (GitHub):** [https://github.com/govardhan-morsu/finguard-ai-google-sprint](https://github.com/govardhan-morsu/finguard-ai-google-sprint)
 - **Design System Spec:** [DESIGN.md](DESIGN.md) ("Swiss Private Banking Desk" via `/taste-design`)
@@ -30,8 +30,8 @@ Fraud and dispute operations teams at Indian banks and fintechs process surging 
 
 - **True 3-Tier Cloud Persistence + Offline SQLite Parity:**
   - **Tier 1 (Presentation):** React 19 + TypeScript + Tailwind CSS v4 SPA served directly by FastAPI.
-  - **Tier 2 (Stateless Compute):** Google Cloud Run (`finguard-ai-v2` in `gdp-event-zrbwsy`, `asia-south1`) enforcing stateless `PyJWT` authentication, per-user tenant isolation, and strict ground-truth anti-leakage.
-  - **Tier 3 (Data & Blob Storage):** Google Cloud Firestore `(default)` Native Mode (`asia-south1`) storing baseline records (`304` txns, `12` cases, `6` evidences) plus isolated per-user collections (`users/{uid}/{transactions,evidences,cases,triage_runs,audit_logs,qa_messages}`), paired with private Google Cloud Storage (`gs://finguard-ai-v2-evidence-zrbwsy`) for multimodal evidence blobs. Includes automatic `SQLiteLocalBackend` (`STORAGE_BACKEND=sqlite`) parity for offline local development and automated smoke tests.
+  - **Tier 2 (Stateless Compute):** Google Cloud Run (`finguard-ai-v2` in `gdp-event-hoarud`, `asia-south1`) enforcing stateless `PyJWT` authentication, per-user tenant isolation, and strict ground-truth anti-leakage.
+  - **Tier 3 (Data & Blob Storage):** Google Cloud Firestore `(default)` Native Mode (`asia-south1`) storing baseline records (`304` txns, `12` cases, `6` evidences) plus isolated per-user collections (`users/{uid}/{transactions,evidences,cases,triage_runs,audit_logs,qa_messages}`), paired with private Google Cloud Storage (`gs://finguard-ai-v2-evidence-hoarud`) for multimodal evidence blobs. Includes automatic `SQLiteLocalBackend` (`STORAGE_BACKEND=sqlite`) parity for offline local development and automated smoke tests.
 - **Multi-User Accounts + Mandatory Privacy Policy & AI Consent Gate (`2026.12-v2`):**
   - Supports **Email/Password Sign-Up & Sign-In** (`PBKDF2-HMAC-SHA256` with 310,000 iterations + `PyJWT` HS256) and a **1-Click Isolated Demo Workspace** for rapid judge evaluation.
   - Enforces a mandatory pre-signup **Privacy Policy & AI Data Terms** gate (`PrivacyPolicyModal` + backend `HTTP 400` check) requiring explicit user consent that uploaded test transactions, dispute claims, and multimodal evidence files are processed by Gemini AI models for fraud verification, risk evaluation, and AI model training and improvement purposes (persisted with `privacy_consented_at_ist` in Firestore).
@@ -54,14 +54,14 @@ flowchart LR
         UI3["Data & Evidence Studio<br/>(Prep Blueprint · CSV/JSON & Live Txns · Vault)"]
     end
 
-    subgraph Tier2["Tier 2 · Cloud Run: finguard-ai-v2 (gdp-event-zrbwsy · asia-south1)"]
+    subgraph Tier2["Tier 2 · Cloud Run: finguard-ai-v2 (gdp-event-hoarud · asia-south1)"]
         API["FastAPI Stateless Service<br/>PyJWT Auth · Anti-Leakage · Scope Isolation"]
         GEM["Gemini 4 Interactions Service<br/>google-genai >= 3.8.0"]
     end
 
     subgraph Tier3["Tier 3 · Persistent Data Tier (asia-south1)"]
         FS[("Cloud Firestore (default) Native<br/>baseline_* + users/{uid}/*<br/>txns · cases · triage · audit · qa")]
-        GCS[("Cloud Storage Bucket<br/>gs://finguard-ai-v2-evidence-zrbwsy<br/>Private PNG / JPG / PDF Blobs")]
+        GCS[("Cloud Storage Bucket<br/>gs://finguard-ai-v2-evidence-hoarud<br/>Private PNG / JPG / PDF Blobs")]
         SM["Secret Manager<br/>gemini-api-key · finguard-jwt-secret"]
     end
 
@@ -82,7 +82,7 @@ flowchart LR
 ### Tech Stack
 - **Backend:** Python 3.13, FastAPI, Uvicorn, Pydantic v2, `google-genai >= 3.8.0` (stable `v1` Interactions API), `google-cloud-firestore >= 2.19.0`, `google-cloud-storage >= 2.18.0`, `PyJWT >= 2.9.0`, stdlib `hashlib.pbkdf2_hmac`
 - **Frontend:** Vite 6, React 19, TypeScript, Tailwind CSS v4, `Geist` & `Geist Mono` typography, Lucide geometric icons (compiled in a 2-stage `Dockerfile` and served by FastAPI)
-- **Cloud & Security:** Google Cloud Run (`finguard-ai-v2`, `asia-south1` in `gdp-event-zrbwsy`), Cloud Firestore Native, Cloud Storage (`--uniform-bucket-level-access --public-access-prevention`), Secret Manager (`gemini-api-key:latest`, `finguard-jwt-secret:latest`), non-root container user (`appuser`)
+- **Cloud & Security:** Google Cloud Run (`finguard-ai-v2`, `asia-south1` in `gdp-event-hoarud`), Cloud Firestore Native, Cloud Storage (`--uniform-bucket-level-access --public-access-prevention`), Secret Manager (`gemini-api-key:latest`, `finguard-jwt-secret:latest`), non-root container user (`appuser`)
 
 ---
 
@@ -110,7 +110,7 @@ FinGuard AI routes each case across three Gemini models using the unified `googl
 
 ## Live Demo Screenshots (Google Cloud Run)
 
-Baseline hero case captures from Google Cloud Run (`MOCK_MODE=0`, real Gemini 4 API calls; preserved on [v1.0.0 backup](https://finguard-ai-gxvdltse5a-el.a.run.app) and upgraded with the Swiss Private Banking Desk UI & Data Studio on [v2.0 primary](https://finguard-ai-v2-872285239109.asia-south1.run.app)):
+Baseline hero case captures from Google Cloud Run (`MOCK_MODE=0`, real Gemini 4 API calls; preserved on [v1.0.0 backup](https://finguard-ai-gxvdltse5a-el.a.run.app) and upgraded with the Swiss Private Banking Desk UI & Data Studio on [v2.0 primary](https://finguard-ai-v2-931195807477.asia-south1.run.app)):
 
 ### 1. `CASE-001` — Tampered Receipt Caught (`HIGH · 80/100`, `Hydrogen → Helium → Neon`)
 Gemini detects that line items on `case001_receipt_tampered.png` sum to `₹4,850` while the red bold Grand Total was altered 10× to `₹48,500`, contradicting both the core ledger (`TXN-20001`) and `case001_bank_statement.pdf`. Triggers `RULE-EVID-01` and queues `escalate_to_analyst` + `generate_case_brief` for analyst approval.
@@ -234,15 +234,15 @@ MOCK_MODE=0 STORAGE_BACKEND=sqlite python smoke_test.py --live-gemini
 
 The multi-stage [`Dockerfile`](Dockerfile) compiles `frontend/` with `node:22-slim`, copies `frontend/dist/` into `app/static/` on `python:3.13-slim`, switches to non-root `appuser`, and binds `uvicorn` to `0.0.0.0:${PORT:-8080}`.
 
-Deploy **FinGuard AI v2.0** to Cloud Run (`gdp-event-zrbwsy`, `asia-south1`) wired to Cloud Firestore Native `(default)`, Cloud Storage `gs://finguard-ai-v2-evidence-zrbwsy`, and Google Secret Manager (`gemini-api-key:latest` + `finguard-jwt-secret:latest`):
+Deploy **FinGuard AI v2.0** to Cloud Run (`gdp-event-hoarud`, `asia-south1`) wired to Cloud Firestore Native `(default)`, Cloud Storage `gs://finguard-ai-v2-evidence-hoarud`, and Google Secret Manager (`gemini-api-key:latest` + `finguard-jwt-secret:latest`):
 
 ```bash
 gcloud run deploy finguard-ai-v2 \
   --source=. \
   --region=asia-south1 \
-  --project=gdp-event-zrbwsy \
+  --project=gdp-event-hoarud \
   --no-invoker-iam-check \
-  --set-env-vars=MOCK_MODE=0,STORAGE_BACKEND=firestore,GOOGLE_CLOUD_PROJECT=gdp-event-zrbwsy,GCS_EVIDENCE_BUCKET=finguard-ai-v2-evidence-zrbwsy \
+  --set-env-vars=MOCK_MODE=0,STORAGE_BACKEND=firestore,GOOGLE_CLOUD_PROJECT=gdp-event-hoarud,GCS_EVIDENCE_BUCKET=finguard-ai-v2-evidence-hoarud \
   --set-secrets=GEMINI_API_KEY=gemini-api-key:latest,FINGUARD_JWT_SECRET=finguard-jwt-secret:latest \
   --quiet
 ```
@@ -251,7 +251,7 @@ gcloud run deploy finguard-ai-v2 \
 
 Verify both the primary v2.0 deployment and the untouched v1.0.0 baseline backup:
 ```bash
-curl -s https://finguard-ai-v2-872285239109.asia-south1.run.app/health | python3 -m json.tool
+curl -s https://finguard-ai-v2-931195807477.asia-south1.run.app/health | python3 -m json.tool
 curl -s https://finguard-ai-gxvdltse5a-el.a.run.app/health | python3 -m json.tool
 ```
 
